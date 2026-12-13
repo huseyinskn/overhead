@@ -2,3 +2,5 @@ build/
 Bridge/
 .DS_Store
 .vercel/
+.vercel
+.env*

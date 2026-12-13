@@ -1,0 +1,9 @@
+.env*
+.vercel
+build
+Bridge
+Sources
+Resources
+Tools
+*.sh
+Info.plist
