@@ -285,9 +285,9 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   const TABS = [['home', I.house], ['shelf', I.folder], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
 
   // panel ekranla birlikte ölçeklenir: ekran genişliği = 1512 pt
-  // Ölçek: MacBook ekranı 1512 pt, harici ekran (XDR) 1800 pt genişlikte kabul edilir
+  // Ölçek: MacBook ekranı 1512 pt, harici ekran (XDR) demoda okunsun diye 1100 pt genişlikte kabul edilir
   const xscreen = $('#xscreen');
-  const setK = () => { const host = island ? xscreen : screen; if (host.clientWidth) notch.style.setProperty('--k', host.clientWidth / (island ? 1800 : 1512)); };
+  const setK = () => { const host = island ? xscreen : screen; if (host.clientWidth) notch.style.setProperty('--k', host.clientWidth / (island ? 1100 : 1512)); };
   const ro = new ResizeObserver(setK); ro.observe(screen); ro.observe(xscreen);
 
   nb.innerHTML = ['music', 'act', 'batt', 'banner', 'open'].map(l => `<div class="ly" data-l="${l}"></div>`).join('');

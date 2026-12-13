@@ -63,6 +63,13 @@ struct NotchRootView: View {
                 .frame(width: size.width + 2 * t, height: size.height, alignment: .top)
                 .background(Color.black)
                 .clipShape(NotchShape(topRadius: t, bottomRadius: m.bottomRadius, allCorners: m.island))
+                .overlay {
+                    // Adada siyah duvar kâğıdında da seçilsin diye çok ince kenar
+                    if m.island {
+                        NotchShape(topRadius: t, bottomRadius: m.bottomRadius, allCorners: true)
+                            .stroke(.white.opacity(0.16), lineWidth: 1)
+                    }
+                }
                 .shadow(color: .black.opacity(m.island || m.state == .open || m.banner != nil ? 0.55 : 0),
                         radius: m.island && m.state == .closed && m.banner == nil ? 8 : 14, y: 4)
                 .padding(.top, m.island ? m.islandTop : 0)

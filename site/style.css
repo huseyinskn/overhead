@@ -414,4 +414,5 @@ body, .top, .feat, .chip, .composer { transition: background-color .25s, border-
 /* ada: her köşe yuvarlak, tepeden 6 pt aşağıda, yan kıvrım yok */
 .notch.island { top: calc(var(--k, .5) * 6px); }
 .notch.island::before, .notch.island::after { display: none; }
-.xscreen .coach { top: 4.2cqw; }
+.xscreen .coach { top: 13cqw; }
+.notch.island .nb { box-shadow: 0 0 0 1px rgba(255,255,255,.16) inset; }
