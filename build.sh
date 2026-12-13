@@ -1,16 +1,16 @@
 #!/bin/bash
-# Çentik'i derler: build/Centik.app (Apple Silicon + Intel)
+# Overhead'i derler: build/Overhead.app (Apple Silicon + Intel)
 set -e
 cd "$(dirname "$0")"
-APP=build/Centik.app
+APP=build/Overhead.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/obj
 
 for ARCH in arm64 x86_64; do
   swiftc -O -swift-version 5 -target $ARCH-apple-macos14.0 Sources/*.swift \
-    -o build/obj/Centik-$ARCH -framework IOKit -framework ServiceManagement
+    -o build/obj/Overhead-$ARCH -framework IOKit -framework ServiceManagement
 done
-lipo -create build/obj/Centik-arm64 build/obj/Centik-x86_64 -output "$APP/Contents/MacOS/Centik"
+lipo -create build/obj/Overhead-arm64 build/obj/Overhead-x86_64 -output "$APP/Contents/MacOS/Overhead"
 
 cp Info.plist "$APP/Contents/"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"

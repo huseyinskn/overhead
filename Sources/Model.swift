@@ -118,7 +118,7 @@ final class NotchModel: ObservableObject {
         return banner != nil ? 24 : 12
     }
 
-    /// Panelin vurgu rengi: şarkı çalıyorsa kapağın rengi, yoksa Çentik moru
+    /// Panelin vurgu rengi: şarkı çalıyorsa kapağın rengi, yoksa varsayılan mor
     var glow: Color { nowPlaying != nil ? accent : Color(red: 0.62, green: 0.52, blue: 1.0) }
 
     func elapsed(at date: Date) -> Double {

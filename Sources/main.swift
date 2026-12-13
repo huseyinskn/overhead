@@ -1,10 +1,10 @@
 import AppKit
 import SwiftUI
 
-// MARK: - Komut satırı: Centik --bildir "Başlık" "Mesaj" [sf.symbol]
-let bildirimAdi = Notification.Name("com.local.centik.bildirim")
+// MARK: - Komut satırı: Overhead --bildir "Başlık" "Mesaj" [sf.symbol]
+let bildirimAdi = Notification.Name("com.huseyinskn.overhead.bildirim")
 let cliArgs = CommandLine.arguments
-// Centik <eylem> anahtar=değer ...   (eylemler: bildir, etkinlik, bitir, odak)
+// Overhead <eylem> anahtar=değer ...   (eylemler: bildir, etkinlik, bitir, odak)
 let cliActions: Set<String> = ["bildir", "etkinlik", "bitir", "odak", "notify", "activity", "end", "focus"]
 if cliArgs.count > 1 && cliArgs[1] == "--kancalar" {
     print(NotchModel.claudeHooksJSON)
@@ -79,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
     }
 
-    // centik://<eylem>?anahtar=değer   örn. centik://etkinlik?id=derleme&baslik=Derleniyor&ilerleme=40
+    // overhead://<eylem>?anahtar=değer   örn. overhead://etkinlik?id=derleme&baslik=Derleniyor&ilerleme=40
     @objc func handleURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
         guard var str = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue else { return }
         str = str.replacingOccurrences(of: "+", with: "%20")
@@ -129,7 +129,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
             self?.model.post(NotchNotification(
-                title: "Çentik hazır", body: "Fareyi çentiğin üstüne getir",
+                title: "Overhead hazır", body: "Fareyi çentiğin üstüne getir",
                 icon: "sparkles", tint: .white, record: false))
         }
     }

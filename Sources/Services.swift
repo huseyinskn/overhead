@@ -12,7 +12,7 @@ struct MediaSource {
 
 final class MediaController {
     unowned let m: NotchModel
-    private let q = DispatchQueue(label: "centik.media")
+    private let q = DispatchQueue(label: "overhead.media")
     private var timer: Timer?
     private var lastKey = ""
     private var firstRead = true

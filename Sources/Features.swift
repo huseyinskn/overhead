@@ -66,7 +66,7 @@ func parseColor(_ raw: String?) -> Color? {
 
 private let spring = Animation.spring(response: 0.45, dampingFraction: 0.78)
 
-// MARK: - API: centik://<eylem>?anahtar=değer  ve  Centik <eylem> anahtar=değer
+// MARK: - API: overhead://<eylem>?anahtar=değer  ve  Overhead <eylem> anahtar=değer
 extension NotchModel {
     func handle(action: String, _ q: [String: String]) {
         switch action.lowercased() {
@@ -175,14 +175,14 @@ extension NotchModel {
     func runDemo() {
         requestClose?()
         var p = 0.0
-        upsertActivity(["id": "demo", "baslik": "Dosya indiriliyor", "detay": "centik-demo.zip",
+        upsertActivity(["id": "demo", "baslik": "Dosya indiriliyor", "detay": "overhead-demo.zip",
                         "ikon": "arrow.down", "renk": "blue", "ilerleme": "0"])
         Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] t in
             guard let self else { t.invalidate(); return }
             p += 0.025
             if p >= 1 {
                 t.invalidate()
-                self.endActivity(["id": "demo", "baslik": "İndirme tamamlandı", "mesaj": "centik-demo.zip hazır"])
+                self.endActivity(["id": "demo", "baslik": "İndirme tamamlandı", "mesaj": "overhead-demo.zip hazır"])
             } else {
                 self.upsertActivity(["id": "demo", "ilerleme": String(p)])
             }
@@ -225,7 +225,7 @@ extension NotchModel {
     // MARK: Claude Code kancaları
     static func url(_ action: String, _ items: [(String, String)]) -> String {
         var c = URLComponents()
-        c.scheme = "centik"
+        c.scheme = "overhead"
         c.host = action
         c.queryItems = items.map { URLQueryItem(name: $0.0, value: $0.1) }
         return c.url?.absoluteString ?? ""
@@ -343,7 +343,7 @@ struct ActivityTab: View {
             VStack(spacing: 8) {
                 Image(systemName: "bolt.horizontal.circle").font(.system(size: 26)).foregroundStyle(.gray)
                 Text("Canlı etkinlik ya da bildirim yok").font(.system(size: 13, weight: .medium))
-                Text("Herhangi bir betikten gönder:  open -g \"centik://etkinlik?id=x&baslik=Derleme&ilerleme=40\"")
+                Text("Herhangi bir betikten gönder:  open -g \"overhead://etkinlik?id=x&baslik=Derleme&ilerleme=40\"")
                     .font(.system(size: 10, design: .monospaced)).foregroundStyle(.gray)
                     .multilineTextAlignment(.center).textSelection(.enabled)
                 HStack(spacing: 8) {

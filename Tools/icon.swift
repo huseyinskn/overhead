@@ -1,4 +1,4 @@
-// Çentik ikonu: koyu gri yuvarlak kare, üstte siyah çentik. Sade.
+// Overhead ikonu: koyu gri yuvarlak kare, üstte siyah çentik. Sade.
 import AppKit
 let out = CommandLine.arguments[1]
 func draw(_ px: Int) -> Data {

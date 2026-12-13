@@ -329,7 +329,7 @@ struct SettingsMenu: View {
                     catch { NSLog("Girişte başlat hatası: \(error)") }
                 }))
             Divider()
-            Button("Çentik'ten çık") { NSApp.terminate(nil) }
+            Button("Overhead'den çık") { NSApp.terminate(nil) }
         } label: {
             Image(systemName: "gearshape.fill").font(.system(size: 13)).foregroundStyle(.gray)
         }

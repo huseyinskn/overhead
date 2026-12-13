@@ -1,21 +1,21 @@
 #!/bin/bash
-# İndirilebilir sürüm üretir: build/Centik.dmg
+# İndirilebilir sürüm üretir: build/Overhead.dmg
 #
 # İmzasız (varsayılan):   ./release.sh
 # İmzalı + notarize:      DEVELOPER_ID="Developer ID Application: Ad Soyad (TAKIMID)" \
-#                         NOTARY_PROFILE=centik ./release.sh
-#   (profil bir kez:  xcrun notarytool store-credentials centik --apple-id ... --team-id ...)
+#                         NOTARY_PROFILE=overhead ./release.sh
+#   (profil bir kez:  xcrun notarytool store-credentials overhead --apple-id ... --team-id ...)
 set -e
 cd "$(dirname "$0")"
 ./build.sh
 
-DMG=build/Centik.dmg
+DMG=build/Overhead.dmg
 STAGE=build/dmg
 rm -rf "$STAGE" "$DMG"
 mkdir -p "$STAGE"
-cp -R build/Centik.app "$STAGE/"
+cp -R build/Overhead.app "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
-hdiutil create -volname "Çentik" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+hdiutil create -volname "Overhead" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
 rm -rf "$STAGE"
 
 if [ -n "$DEVELOPER_ID" ]; then

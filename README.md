@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="site/icon.png" width="96" alt="Çentik">
+  <img src="site/icon.png" width="96" alt="Overhead">
 </p>
 
-<h1 align="center">Çentik</h1>
+<h1 align="center">Overhead</h1>
 
 <p align="center">
   MacBook'unun çentiğini işe yarar bir yere çeviren küçük bir macOS uygulaması.<br>
-  <a href="https://github.com/huseyinskn/centik/releases/latest/download/Centik.dmg"><b>İndir (.dmg)</b></a> · <a href="https://centik-peach.vercel.app">Site</a>
+  <a href="https://github.com/huseyinskn/overhead/releases/latest/download/Overhead.dmg"><b>İndir (.dmg)</b></a> · <a href="https://centik-peach.vercel.app">Site</a>
 </p>
 
 ---
 
-Çentik ekranın tepesinde, kameranın olduğu siyah alanda yaşar. Fareyi oraya götürünce açılır; çalan şarkı, saat, pil, odak sayacı, pano geçmişi, notlar ve dosya rafı oradadır. Kapalıyken de boş durmaz: şarkı değişince, şarj takılınca, bir derleme bitince ya da Claude işini tamamlayınca çentik kısa bir animasyonla haber verir.
+Overhead ekranın tepesinde, kameranın olduğu siyah alanda yaşar. Fareyi oraya götürünce açılır; çalan şarkı, saat, pil, odak sayacı, pano geçmişi, notlar ve dosya rafı oradadır. Kapalıyken de boş durmaz: şarkı değişince, şarj takılınca, bir derleme bitince ya da Claude işini tamamlayınca çentik kısa bir animasyonla haber verir.
 
 En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırlık bir komutla çentiğe ilerleme çubuğu, geri sayım ya da durum gönderebiliyor. iPhone'daki Live Activities'in Mac'e gelmiş hali gibi düşünebilirsin.
 
@@ -32,14 +32,14 @@ En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırl
 
 ## Kurulum
 
-1. [Centik.dmg](https://github.com/huseyinskn/centik/releases/latest/download/Centik.dmg) dosyasını indir, aç, Çentik'i **Uygulamalar** klasörüne sürükle.
+1. [Overhead.dmg](https://github.com/huseyinskn/overhead/releases/latest/download/Overhead.dmg) dosyasını indir, aç, Overhead'i **Uygulamalar** klasörüne sürükle.
 2. İlk açılışta macOS "geliştirici doğrulanamadı" diyecek, çünkü uygulama henüz Apple tarafından imzalanmadı. **Sistem Ayarları → Gizlilik ve Güvenlik** sayfasının altındaki **Yine de Aç** düğmesine bas.
 
    Terminal'i seviyorsan aynı işi şu da yapar:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Centik.app
+   xattr -dr com.apple.quarantine /Applications/Overhead.app
    ```
-3. Müzik için macOS bir kez "Çentik, Spotify'ı kontrol etmek istiyor" diye soracak, izin ver.
+3. Müzik için macOS bir kez "Overhead, Spotify'ı kontrol etmek istiyor" diye soracak, izin ver.
 4. Tarayıcıdaki YouTube'u görmek istersen tarayıcıda **Apple Events'ten JavaScript'e izin ver** ayarını aç:
    - Safari: Ayarlar → Gelişmiş → *Geliştir menüsünü göster*, sonra Geliştir menüsünden.
    - Chrome / Brave: Görünüm → Geliştirici.
@@ -52,17 +52,17 @@ Hepsi bir URL. Uygulamanın nerede kurulu olduğunu bilmen gerekmiyor, kapalıys
 
 ```bash
 # ilerleme (0-1 ya da 0-100)
-open -g "centik://etkinlik?id=derleme&baslik=Derleniyor&ilerleme=40&ikon=hammer.fill"
+open -g "overhead://etkinlik?id=derleme&baslik=Derleniyor&ilerleme=40&ikon=hammer.fill"
 
 # geri sayım, saniye cinsinden
-open -g "centik://etkinlik?id=cay&baslik=Çay&sure=300&ikon=cup.and.saucer.fill"
+open -g "overhead://etkinlik?id=cay&baslik=Çay&sure=300&ikon=cup.and.saucer.fill"
 
 # bitir
-open -g "centik://bitir?id=derleme&baslik=Derleme bitti&mesaj=0 hata"
-open -g "centik://bitir?id=derleme&durum=hata&mesaj=3 test kırıldı"
+open -g "overhead://bitir?id=derleme&baslik=Derleme bitti&mesaj=0 hata"
+open -g "overhead://bitir?id=derleme&durum=hata&mesaj=3 test kırıldı"
 
 # tek seferlik bildirim
-open -g "centik://bildir?baslik=Selam&mesaj=Kahve hazır"
+open -g "overhead://bildir?baslik=Selam&mesaj=Kahve hazır"
 ```
 
 Aynı `id` ile tekrar göndermek etkinliği günceller. Kullanabileceğin parametreler:
@@ -85,9 +85,9 @@ Uzun süren komutları takip etmek için `.zshrc` dosyana şunu ekleyebilirsin:
 
 ```bash
 cn() {
-  open -g "centik://etkinlik?id=cmd&baslik=$1&stil=ajan&ikon=terminal.fill&sifirla=1"
-  if "$@"; then open -g "centik://bitir?id=cmd&baslik=$1 bitti"
-  else open -g "centik://bitir?id=cmd&baslik=$1 başarısız&durum=hata"; fi
+  open -g "overhead://etkinlik?id=cmd&baslik=$1&stil=ajan&ikon=terminal.fill&sifirla=1"
+  if "$@"; then open -g "overhead://bitir?id=cmd&baslik=$1 bitti"
+  else open -g "overhead://bitir?id=cmd&baslik=$1 başarısız&durum=hata"; fi
 }
 # kullanım:  cn npm run build
 ```
@@ -97,7 +97,7 @@ cn() {
 Paneldeki ⚙️ menüsünden **Claude Code kancalarını kopyala**'ya bas ve panodaki ayarı `~/.claude/settings.json` dosyana ekle. Terminalden almak istersen:
 
 ```bash
-/Applications/Centik.app/Contents/MacOS/Centik --kancalar
+/Applications/Overhead.app/Contents/MacOS/Overhead --kancalar
 ```
 
 Bundan sonra Claude çalışırken çentikte turuncu bir işaret döner, senden bir şey beklediğinde sarıya döner, işi bitince haber verir. Başka bir terminale geçmiş olsan bile.
@@ -107,8 +107,8 @@ Bundan sonra Claude çalışırken çentikte turuncu bir işaret döner, senden 
 Xcode ya da Command Line Tools yeterli, başka bağımlılık yok.
 
 ```bash
-./build.sh            # build/Centik.app
-./release.sh          # build/Centik.dmg
+./build.sh            # build/Overhead.app
+./release.sh          # build/Overhead.dmg
 ```
 
 Apple Developer hesabın varsa `release.sh` imzalayıp notarize da edebilir; nasıl yapılacağı dosyanın başında yazıyor.

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Çentik: MacBook çentiğin için canlı bir panel</title>
-<meta name="description" content="Çentik, MacBook'un çentiğini müzik, canlı etkinlikler, odak sayacı, pano geçmişi ve notlar için bir panele çeviren ücretsiz ve açık kaynak bir macOS uygulaması.">
-<meta property="og:title" content="Çentik">
+<title>Overhead: MacBook çentiğin için canlı bir panel</title>
+<meta name="description" content="Overhead, MacBook'un çentiğini müzik, canlı etkinlikler, odak sayacı, pano geçmişi ve notlar için bir panele çeviren ücretsiz ve açık kaynak bir macOS uygulaması.">
+<meta property="og:title" content="Overhead">
 <meta property="og:description" content="MacBook çentiğin için canlı bir panel. Ücretsiz, açık kaynak.">
 <meta property="og:image" content="/icon.png">
 <link rel="icon" href="/favicon.png">
@@ -15,7 +15,7 @@
     --ink: #141414;
     --muted: #6b6b6b;
     --line: #dcdad5;
-    --dl: "https://github.com/huseyinskn/centik/releases/latest/download/Centik.dmg";
+    --dl: "https://github.com/huseyinskn/overhead/releases/latest/download/Overhead.dmg";
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-font-smoothing: antialiased; }
@@ -181,12 +181,12 @@
 <body>
 
 <header class="wrap">
-  <a class="brand" href="/"><img src="/icon.png" alt="">Çentik</a>
+  <a class="brand" href="/"><img src="/icon.png" alt="">Overhead</a>
   <nav>
     <a href="#ozellikler">Özellikler</a>
     <a href="#api">API</a>
     <a href="#kurulum">Kurulum</a>
-    <a href="https://github.com/huseyinskn/centik">GitHub</a>
+    <a href="https://github.com/huseyinskn/overhead">GitHub</a>
   </nav>
 </header>
 
@@ -195,11 +195,11 @@
     <h1>Çentiğin artık<br>boş durmuyor.</h1>
     <p>Fareyi ekranın tepesine götür; çalan şarkı, canlı etkinlikler, odak sayacı ve notların orada. Ücretsiz ve açık kaynak.</p>
     <div class="cta">
-      <a class="btn primary" id="download" href="https://github.com/huseyinskn/centik/releases/latest/download/Centik.dmg">
+      <a class="btn primary" id="download" href="https://github.com/huseyinskn/overhead/releases/latest/download/Overhead.dmg">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7.5 8 11.5l4-4M2.5 14h11"/></svg>
         macOS için indir
       </a>
-      <a class="btn" href="https://github.com/huseyinskn/centik">Kaynak kodu</a>
+      <a class="btn" href="https://github.com/huseyinskn/overhead">Kaynak kodu</a>
     </div>
     <p class="note">macOS 14+ · Apple Silicon ve Intel · 1 MB</p>
   </div>
@@ -294,13 +294,13 @@
       <h2>Tek satırla çentiğe yaz</h2>
       <p class="lead">Herhangi bir betik, terminal ya da uygulama bir URL açarak çentikte görünebilir. Aynı <code>id</code> ile tekrar göndermek günceller.</p>
 <pre><span class="c"># ilerleme</span>
-open -g "centik://etkinlik?id=derleme&amp;baslik=Derleniyor&amp;ilerleme=40"
+open -g "overhead://etkinlik?id=derleme&amp;baslik=Derleniyor&amp;ilerleme=40"
 
 <span class="c"># geri sayım (saniye)</span>
-open -g "centik://etkinlik?id=cay&amp;baslik=Çay&amp;sure=300"
+open -g "overhead://etkinlik?id=cay&amp;baslik=Çay&amp;sure=300"
 
 <span class="c"># bitir: yeşil tik, ses ve bildirim</span>
-open -g "centik://bitir?id=derleme&amp;baslik=Derleme bitti"</pre>
+open -g "overhead://bitir?id=derleme&amp;baslik=Derleme bitti"</pre>
     </div>
   </section>
 
@@ -308,7 +308,7 @@ open -g "centik://bitir?id=derleme&amp;baslik=Derleme bitti"</pre>
     <div class="wrap">
       <h2>Kurulum</h2>
       <ol class="steps">
-        <li><b>Centik.dmg</b> dosyasını indir, aç ve Çentik'i Uygulamalar klasörüne sürükle.</li>
+        <li><b>Overhead.dmg</b> dosyasını indir, aç ve Overhead'i Uygulamalar klasörüne sürükle.</li>
         <li>Uygulama henüz Apple tarafından imzalanmadığı için ilk açılışta macOS uyarı verir. <b>Sistem Ayarları → Gizlilik ve Güvenlik</b> sayfasında <b>Yine de Aç</b>'a bas.</li>
         <li>Müzik için macOS bir kez izin isteyecek. Tarayıcıdaki YouTube için tarayıcıda <b>Apple Events'ten JavaScript'e izin ver</b> ayarını aç.</li>
       </ol>
@@ -318,8 +318,8 @@ open -g "centik://bitir?id=derleme&amp;baslik=Derleme bitti"</pre>
 
 <footer>
   <div class="wrap">
-    <span>Çentik · MIT lisanslı · vibe coding ile yapıldı</span>
-    <a href="https://github.com/huseyinskn/centik">github.com/huseyinskn/centik</a>
+    <span>Overhead · MIT lisanslı · vibe coding ile yapıldı</span>
+    <a href="https://github.com/huseyinskn/overhead">github.com/huseyinskn/overhead</a>
   </div>
 </footer>
 
