@@ -6,7 +6,7 @@
 
 <p align="center">
   MacBook'unun çentiğini işe yarar bir yere çeviren küçük bir macOS uygulaması.<br>
-  <a href="https://github.com/huseyinskn/overhead/releases/latest/download/Overhead.dmg"><b>İndir (.dmg)</b></a> · <a href="https://centik-peach.vercel.app">Site</a>
+  <a href="https://github.com/huseyinskn/overhead/releases/latest/download/Overhead.dmg"><b>İndir (.dmg)</b></a> · <a href="https://overhead-gold.vercel.app">Site</a>
 </p>
 
 ---
