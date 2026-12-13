@@ -380,3 +380,38 @@ footer { margin-top: 90px; border-top: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
+
+/* ---------- karanlık tema ---------- */
+:root { --topbg: rgba(245,244,241,.82); --soft: #9a978f; --mini: #e9e6df; --codebg: #eae7e1; --final: var(--dark); }
+[data-theme="dark"] {
+  --bg: #0e0e0f; --paper: #17171a; --ink: #f2f1ee; --ink-2: #cfcdc8; --muted: #9a978f; --line: #29292c;
+  --topbg: rgba(14,14,15,.8); --soft: #5f5d58; --mini: #222225; --codebg: #26262a; --final: #17171a;
+  color-scheme: dark;
+}
+.top { background: var(--topbg); }
+.hero h1 .soft { color: var(--soft); }
+.mini { background: var(--mini); }
+.faq code, .lead code { background: var(--codebg); }
+.final { background: var(--final); }
+[data-theme="dark"] .final, [data-theme="dark"] .code { box-shadow: 0 0 0 1px var(--line) inset; }
+[data-theme="dark"] .shadow { background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+[data-theme="dark"] .chip svg[stroke="#111"] { stroke: var(--ink); }
+.theme-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); }
+.theme-btn:hover { color: var(--ink); }
+.theme-btn svg { width: 16px; height: 16px; }
+[data-theme="light"] .theme-btn .sun, [data-theme="dark"] .theme-btn .moon { display: none; }
+body, .top, .feat, .chip, .composer { transition: background-color .25s, border-color .25s, color .25s; }
+
+/* ---------- cihaz seçimi ---------- */
+.devsw { display: flex; width: max-content; margin: 0 auto; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 3px; }
+.devsw button { font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 999px; color: var(--muted); transition: background .2s, color .2s; }
+.devsw button.on { background: var(--ink); color: var(--bg); }
+.devhint { text-align: center; font-size: 13.5px; color: var(--muted); margin: 10px auto 26px; max-width: 520px; }
+.xdr { position: relative; width: min(1040px, 100%); margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
+.xdr[hidden] { display: none; }
+.xdr img { display: block; width: 100%; height: auto; }
+.xscreen { position: absolute; left: 16.62%; top: 6.94%; width: 64.04%; height: 63.7%; overflow: hidden; container-type: inline-size; }
+/* ada: her köşe yuvarlak, tepeden 6 pt aşağıda, yan kıvrım yok */
+.notch.island { top: calc(var(--k, .5) * 6px); }
+.notch.island::before, .notch.island::after { display: none; }
+.xscreen .coach { top: 4.2cqw; }

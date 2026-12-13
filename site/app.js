@@ -14,6 +14,9 @@
       'mb.file': 'Shell', 'mb.edit': 'Edit', 'mb.view': 'View', 'mb.window': 'Window',
       'finder.title': 'Downloads', 'finder.tip': 'Drag a file onto the notch',
       'demo.coach': 'Try it: hover over the notch, or drop a file from your computer on it', 'demo.now': 'now',
+      'dev.mbp': 'MacBook · notch', 'dev.xdr': 'External display · island',
+      'dev.hintMbp': 'On a MacBook, Overhead lives in the real notch.',
+      'dev.hintXdr': 'External displays have no notch, so Overhead floats there as an island. It follows your cursor between screens.',
       'play.label': 'Or send something to the notch yourself',
       'play.claude': 'Claude task', 'play.build': 'Build progress', 'play.track': 'Next song', 'play.plug': 'Plug in charger', 'play.focus': 'Focus 25 min',
       'play.placeholder': 'Write a notification…', 'play.send': 'Send to notch',
@@ -72,6 +75,9 @@
       'mb.file': 'Kabuk', 'mb.edit': 'Düzen', 'mb.view': 'Görüntü', 'mb.window': 'Pencere',
       'finder.title': 'İndirilenler', 'finder.tip': 'Bir dosyayı çentiğe sürükle',
       'demo.coach': 'Dene: fareyi çentiğe getir ya da bilgisayarından bir dosya bırak', 'demo.now': 'şimdi',
+      'dev.mbp': 'MacBook · çentik', 'dev.xdr': 'Harici ekran · ada',
+      'dev.hintMbp': 'MacBook’ta Overhead gerçek çentiğin içinde yaşar.',
+      'dev.hintXdr': 'Harici ekranlarda çentik yok, Overhead orada yüzen bir ada olur. Fare hangi ekrandaysa ada oraya geçer.',
       'play.label': 'Ya da çentiğe kendin bir şey gönder',
       'play.claude': 'Claude görevi', 'play.build': 'Derleme ilerlemesi', 'play.track': 'Sonraki şarkı', 'play.plug': 'Şarjı tak', 'play.focus': '25 dk odaklan',
       'play.placeholder': 'Bir bildirim yaz…', 'play.send': 'Çentiğe gönder',
@@ -258,7 +264,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   const fileIcon = (name, w) => { const e = (name.split('.').pop() || '').toLowerCase(); const ext = name.includes('.') ? e.slice(0, 4).toUpperCase() : 'DOSYA'; return I.doc(w, ext, EXT[e] || '#6e6e73'); };
 
   // ------------------------------------------------------------------ durum
-  const N = { w: 202, h: 33 };
+  let N = { w: 202, h: 33 }, island = false;
   const TRACKS = [
     { t: 'Late Night Drive', a: 'Analog Rooms', c1: '#c46a3d', c2: '#5a2a1a', len: 214 },
     { t: 'Paper Planes at Noon', a: 'Mira Holt', c1: '#3d6ec4', c2: '#1a2a5a', len: 187 },
@@ -279,7 +285,10 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   const TABS = [['home', I.house], ['shelf', I.folder], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
 
   // panel ekranla birlikte ölçeklenir: ekran genişliği = 1512 pt
-  new ResizeObserver(() => notch.style.setProperty('--k', screen.clientWidth / 1512)).observe(screen);
+  // Ölçek: MacBook ekranı 1512 pt, harici ekran (XDR) 1800 pt genişlikte kabul edilir
+  const xscreen = $('#xscreen');
+  const setK = () => { const host = island ? xscreen : screen; if (host.clientWidth) notch.style.setProperty('--k', host.clientWidth / (island ? 1800 : 1512)); };
+  const ro = new ResizeObserver(setK); ro.observe(screen); ro.observe(xscreen);
 
   nb.innerHTML = ['music', 'act', 'batt', 'banner', 'open'].map(l => `<div class="ly" data-l="${l}"></div>`).join('');
   const L = l => nb.querySelector(`[data-l="${l}"]`);
@@ -308,12 +317,13 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   // ------------------------------------------------------------------ çizim
   let lastMode = '', lastKey = '';
   function render() {
-    const m = mode(), [w, h] = size(m), t = m === 'open' ? 14 : 6;
+    const m = mode(), [w, h] = size(m), t = island ? 0 : m === 'open' ? 14 : 6;
     if (m !== lastMode) {
       notch.style.width = (w + 2 * t) + 'px'; notch.style.height = h + 'px';
       notch.style.setProperty('--t', t + 'px');
-      notch.style.setProperty('--b', (m === 'open' ? 28 : m === 'banner' ? 24 : 12) + 'px');
-      notch.classList.toggle('shadow', m === 'open' || m === 'banner');
+      // adada kapalıyken tam kapsül, afişte 24, açıkken 28
+      notch.style.setProperty('--b', (m === 'open' ? 28 : m === 'banner' ? 24 : island ? h / 2 : 12) + 'px');
+      notch.classList.toggle('shadow', island || m === 'open' || m === 'banner');
       nb.querySelectorAll('.ly').forEach(x => x.classList.toggle('on', x.dataset.l === m));
       lastMode = m; lastKey = '';
     }
@@ -383,7 +393,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
       lastKey = key;
       const focused = document.activeElement && document.activeElement.id === 'noteIn';
       body.innerHTML = `<div class="open">
-        <div class="hdr"><div class="l" id="oDate"></div><div class="gap"></div>
+        <div class="hdr"><div class="l" id="oDate"></div><div class="gap" style="width:${island ? 16 : N.w}px"></div>
           <div class="r"><span class="bt"><span id="oBatt"></span><span id="oBattI"></span></span><span style="color:#8e8e93;display:grid">${I.gear(13)}</span></div></div>
         <div class="content">${tabHTML(d)}</div>
         <div class="tabbar">${TABS.map(([id, ic]) => {
@@ -633,6 +643,31 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
       else startDownload();
     }, 500);
   });
+
+  // ------------------------------------------------------------------ cihaz: MacBook (çentik) / harici ekran (ada)
+  function setDevice(dev) {
+    island = dev === 'xdr';
+    N = island ? { w: 150, h: 30 } : { w: 202, h: 33 };
+    $('.mbp').hidden = island; $('.xdr').hidden = !island;
+    const host = island ? xscreen : screen;
+    host.appendChild(notch); const c = $('#coach'); if (c) host.appendChild(c);
+    notch.classList.toggle('island', island);
+    $$('.devsw button').forEach(b => b.classList.toggle('on', b.dataset.dev === dev));
+    $('.devhint').dataset.i18n = island ? 'dev.hintXdr' : 'dev.hintMbp';
+    $('.devhint').innerHTML = T[lang][$('.devhint').dataset.i18n];
+    lastMode = ''; lastKey = ''; setK(); render();
+  }
+  $$('.devsw button').forEach(b => b.addEventListener('click', () => { touched = true; setDevice(b.dataset.dev); }));
+
+  // ------------------------------------------------------------------ tema
+  function applyTheme(t, save) {
+    document.documentElement.dataset.theme = t;
+    $('#themeColor').setAttribute('content', t === 'dark' ? '#0e0e0f' : '#f5f4f1');
+    if (save) try { localStorage.setItem('overhead-theme', t); } catch (_) {}
+  }
+  applyTheme(document.documentElement.dataset.theme || 'light');
+  $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { let s = null; try { s = localStorage.getItem('overhead-theme'); } catch (_) {} if (!s) applyTheme(e.matches ? 'dark' : 'light'); });
 
   // ------------------------------------------------------------------ dil düğmeleri
   $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
