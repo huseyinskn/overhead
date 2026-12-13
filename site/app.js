@@ -192,7 +192,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     $$('[data-i18n]').forEach(el => { const v = T[lang][el.dataset.i18n]; if (v != null) el.innerHTML = v; });
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = T[lang][el.dataset.i18nPh]; });
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-    $('#termBody').innerHTML = D().termLines.join('<br>') + ' <span class="caret"></span>';
+    
     if (!notesTouched) notes = D().notes.map((t, i) => ({ t, done: i === 2 }));
     renderCode(); updateUrlPreview(); renderClock(); render();
   }
@@ -318,7 +318,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     }
     render._m = m;
     $('#pBatt').textContent = (S.charging ? '⚡ ' : '') + S.battery + '%';
-    $('#mbBatt').setAttribute('width', (15.4 * S.battery / 100).toFixed(1));
+    
   }
 
   const elapsed = a => (Date.now() - a.start) / 1000;
@@ -567,8 +567,6 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   function renderClock() {
     const n = new Date(), d = D();
     const hm = n.toLocaleTimeString(lang === 'tr' ? 'tr-TR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
-    $('#mbClock').textContent = hm;
-    $('#mbDate').textContent = lang === 'tr' ? `${n.getDate()} ${d.months[n.getMonth()].slice(0, 3)} ${d.shortDays[n.getDay()]}` : `${d.shortDays[n.getDay()]} ${d.months[n.getMonth()].slice(0, 3)} ${n.getDate()}`;
     $('#pDate').textContent = lang === 'tr' ? `${n.getDate()} ${d.months[n.getMonth()]} ${d.days[n.getDay()]}` : `${d.days[n.getDay()]}, ${d.months[n.getMonth()]} ${n.getDate()}`;
   }
 
