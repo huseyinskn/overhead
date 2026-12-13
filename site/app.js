@@ -6,9 +6,9 @@
   const T = {
     en: {
       'nav.features': 'Features', 'nav.api': 'API', 'nav.faq': 'FAQ', 'nav.download': 'Download',
-      'hero.eyebrow': ' · Live activities and Claude Code tracking',
+      'hero.eyebrow': ' · AI chat in your notch',
       'hero.title': 'Your notch,<br><span class="soft">finally useful.</span>',
-      'hero.sub': 'Move your cursor to the top of the screen. Music, live activities, a focus timer, clipboard history and notes are all there. Free and open source.',
+      'hero.sub': 'Move your cursor to the top of the screen. Music, live activities, an AI chat, a focus timer, clipboard history and notes are all there. Free and open source.',
       'hero.download': 'Download for macOS', 'hero.source': 'Source code',
       'hero.meta': 'macOS 14+ · Apple Silicon and Intel · 1 MB',
       'mb.file': 'Shell', 'mb.edit': 'Edit', 'mb.view': 'View', 'mb.window': 'Window',
@@ -39,6 +39,8 @@
       q3: 'Does it work on Macs without a notch?', a3: 'Yes. On Macs without a notch and on external displays, Overhead shows a floating island at the top of the screen, like the Dynamic Island on iPhone. It follows your cursor to whichever display you are using.',
       q4: 'Why does it ask for Automation permission?', a4: 'To read what is playing in Spotify, Music and your browser, Overhead asks those apps through Apple Events. It only reads the song and sends play/pause commands. For YouTube, turn on “Allow JavaScript from Apple Events” in your browser’s Develop menu.',
       q5: 'What does it store about me?', a5: 'Your files list and notes are saved on your Mac. Clipboard history stays in memory and is gone when you quit. Nothing leaves your computer.',
+      q7: 'Which AI models can I use?', a7: 'Claude, OpenAI, Gemini, OpenRouter, Groq, DeepSeek, Mistral, Grok, and local models through Ollama or LM Studio. If Claude Code is installed you need no key at all. Keys are stored in your Mac’s Keychain and go only to the provider you pick.',
+      'fai.t': 'An AI in your notch', 'fai.d': 'Press ⌥ Space anywhere and ask. Works with Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek, Mistral, Grok and local models via Ollama. Already use Claude Code? Then you need no key.',
       q6: 'Who made this?', a6: 'A student project, vibe coded together with Claude. Bug reports and pull requests are very welcome on GitHub.',
       'final.title': 'Give your notch a job.', 'final.sub': 'Download Overhead, move your cursor to the top of the screen, and that is it.',
       'final.star': 'Star on GitHub',
@@ -47,7 +49,7 @@
       'foot.copy': '© 2026 Overhead · Open source under MIT', 'foot.apple': 'Not affiliated with Apple. MacBook is a trademark of Apple Inc.',
       // demo içi
       d: {
-        tabs: { home: 'Home', shelf: 'Files', activity: 'Activity', focus: 'Focus', clipboard: 'Clipboard', notes: 'Notes' },
+        tabs: { home: 'Home', ai: 'Ask', shelf: 'Files', activity: 'Activity', focus: 'Focus', clipboard: 'Clipboard', notes: 'Notes' },
         now: 'now', nowPlaying: 'Now playing', live: 'live', live2: 'LIVE', notifs: 'NOTIFICATIONS', clear: 'Clear',
         g: ['Good morning', 'Good afternoon', 'Good evening', 'Good night'],
         focus: 'Focus', brk: 'Break', ready: 'Ready', stop: 'Stop',
@@ -58,6 +60,8 @@
         demo: 'Start demo', test: 'Test notification', testT: 'Test notification', testB: 'Overhead is working',
         clipEmpty: 'Text you copy shows up here', clipSub: 'Click to copy again. Items from password managers are never saved.',
         notePh: 'New note or to-do… (Enter)', noNotes: 'No notes yet',
+        aiPh: 'Ask anything…', aiEmpty: 'Ask something', aiSub: 'Enter to send · ⌥ Space opens it from anywhere',
+        aiReply: 'This is the website demo, not a real model. In the app you connect Claude, ChatGPT, Gemini, Ollama or any OpenAI-compatible service, then press ⌥ Space anywhere and ask.',
         notes: ['Reply to the design feedback', 'Push the v0.3 tag', 'Buy coffee beans'],
         claudeT: 'Claude is working', claudeW: 'Cleaning up the settings view', claudeDone: 'Claude is done', claudeDoneB: '12 files changed',
         buildT: 'Build', buildW: 'Compiling Overhead', buildDone: 'Build finished', buildDoneB: 'Overhead.app is ready',
@@ -67,9 +71,9 @@
     },
     tr: {
       'nav.features': 'Özellikler', 'nav.api': 'API', 'nav.faq': 'SSS', 'nav.download': 'İndir',
-      'hero.eyebrow': ' · Canlı etkinlikler ve Claude Code takibi',
+      'hero.eyebrow': ' · Çentikte yapay zekâ sohbeti',
       'hero.title': 'Çentiğin artık<br><span class="soft">boş durmuyor.</span>',
-      'hero.sub': 'Fareyi ekranın tepesine götür. Çalan şarkı, canlı etkinlikler, odak sayacı, pano geçmişi ve notların orada. Ücretsiz ve açık kaynak.',
+      'hero.sub': 'Fareyi ekranın tepesine götür. Çalan şarkı, canlı etkinlikler, yapay zekâ sohbeti, odak sayacı, pano geçmişi ve notların orada. Ücretsiz ve açık kaynak.',
       'hero.download': 'macOS için indir', 'hero.source': 'Kaynak kodu',
       'hero.meta': 'macOS 14+ · Apple Silicon ve Intel · 1 MB',
       'mb.file': 'Kabuk', 'mb.edit': 'Düzen', 'mb.view': 'Görüntü', 'mb.window': 'Pencere',
@@ -100,6 +104,8 @@
       q3: 'Çentiği olmayan Mac’lerde çalışır mı?', a3: 'Evet. Çentiksiz Mac’lerde ve harici ekranlarda Overhead ekranın tepesinde, iPhone’daki Dynamic Island gibi yüzen bir ada gösterir. Fare hangi ekrandaysa ada oraya geçer.',
       q4: 'Neden Otomasyon izni istiyor?', a4: 'Spotify, Music ve tarayıcında ne çaldığını okumak için Overhead bu uygulamalara Apple Events ile sorar. Sadece şarkıyı okur ve oynat/duraklat komutu gönderir. YouTube için tarayıcının Geliştir menüsünden “Apple Events’ten JavaScript’e izin ver”i aç.',
       q5: 'Benimle ilgili ne saklıyor?', a5: 'Dosya listen ve notların Mac’inde saklanır. Pano geçmişi bellekte durur, uygulamadan çıkınca silinir. Bilgisayarından dışarı hiçbir şey çıkmaz.',
+      q7: 'Hangi yapay zekâları kullanabilirim?', a7: 'Claude, OpenAI, Gemini, OpenRouter, Groq, DeepSeek, Mistral, Grok ve Ollama ya da LM Studio ile yerel modeller. Claude Code kuruluysa hiç anahtar gerekmez. Anahtarlar Mac’inin Anahtar Zinciri’nde saklanır ve yalnızca seçtiğin sağlayıcıya gider.',
+      'fai.t': 'Çentiğinde yapay zekâ', 'fai.d': 'Her yerde ⌥ Boşluk’a bas ve sor. Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek, Mistral, Grok ve Ollama ile yerel modellerle çalışır. Claude Code kullanıyorsan anahtar bile gerekmez.',
       q6: 'Kim yaptı?', a6: 'Claude ile birlikte vibe coding ile yazılmış bir öğrenci projesi. Hata bildirimleri ve pull request’ler GitHub’da memnuniyetle karşılanır.',
       'final.title': 'Çentiğine bir iş ver.', 'final.sub': 'Overhead’i indir, fareyi ekranın tepesine götür, o kadar.',
       'final.star': 'GitHub’da yıldızla',
@@ -107,7 +113,7 @@
       'foot.product': 'Ürün', 'foot.releases': 'Sürümler', 'foot.project': 'Proje', 'foot.issues': 'Hata bildir', 'foot.license': 'MIT lisansı', 'foot.lang': 'Dil',
       'foot.copy': '© 2026 Overhead · MIT lisanslı açık kaynak', 'foot.apple': 'Apple ile bağlantısı yoktur. MacBook, Apple Inc.’in ticari markasıdır.',
       d: {
-        tabs: { home: 'Ana', shelf: 'Dosyalar', activity: 'Etkinlik', focus: 'Odak', clipboard: 'Pano', notes: 'Notlar' },
+        tabs: { home: 'Ana', ai: 'Sor', shelf: 'Dosyalar', activity: 'Etkinlik', focus: 'Odak', clipboard: 'Pano', notes: 'Notlar' },
         now: 'şimdi', nowPlaying: 'Şimdi çalıyor', live: 'canlı', live2: 'CANLI', notifs: 'BİLDİRİMLER', clear: 'Temizle',
         g: ['Günaydın', 'İyi günler', 'İyi akşamlar', 'İyi geceler'],
         focus: 'Odak', brk: 'Mola', ready: 'Hazır', stop: 'Durdur',
@@ -118,6 +124,8 @@
         demo: 'Demo başlat', test: 'Test bildirimi', testT: 'Test bildirimi', testB: 'Overhead çalışıyor',
         clipEmpty: 'Kopyaladığın metinler burada görünür', clipSub: 'Tıklayınca tekrar kopyalanır. Parola yöneticilerinden kopyalananlar kaydedilmez.',
         notePh: 'Yeni not ya da yapılacak iş… (Enter)', noNotes: 'Henüz not yok',
+        aiPh: 'Bir şey sor…', aiEmpty: 'Bir şey sor', aiSub: 'Enter ile gönder · ⌥ Boşluk ile her yerden aç',
+        aiReply: 'Bu sitedeki demo, gerçek bir model değil. Uygulamada Claude, ChatGPT, Gemini, Ollama ya da OpenAI uyumlu herhangi bir servisi bağlarsın; sonra her yerde ⌥ Boşluk’a basıp sorarsın.',
         notes: ['Tasarım geri bildirimine cevap ver', 'v0.3 etiketini gönder', 'Kahve çekirdeği al'],
         claudeT: 'Claude çalışıyor', claudeW: 'Ayarlar ekranını topluyor', claudeDone: 'Claude bitirdi', claudeDoneB: '12 dosya değişti',
         buildT: 'Derleme', buildW: 'Overhead derleniyor', buildDone: 'Derleme bitti', buildDoneB: 'Overhead.app hazır',
@@ -227,6 +235,8 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     bell: (w, c = 'currentColor') => sv(w, `<path d="M12 2.5a6 6 0 0 0-6 6V13l-2 3.2V17h16v-.8L18 13V8.5a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="${c}"/>`),
     timer: (w, c = 'currentColor') => sv(w, `<circle cx="12" cy="13.5" r="7.5" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5" stroke="${c}" stroke-width="2.2" stroke-linecap="round" fill="none"/>`),
     clip: (w, c = 'currentColor') => sv(w, `<path d="M9 2.5h6a1 1 0 0 1 1 1V5h2a1.5 1.5 0 0 1 1.5 1.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V6.5A1.5 1.5 0 0 1 6 5h2V3.5a1 1 0 0 1 1-1zm0 2v2h6v-2z" fill="${c}" fill-rule="evenodd"/>`),
+    sparkles: (w, c = 'currentColor') => sv(w, `<path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z" fill="${c}"/>`),
+    arrowUp: (w, c = 'currentColor') => sv(w, `<path d="M12 19V5M6 11l6-6 6 6" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
     checklist: (w, c = 'currentColor') => sv(w, `<path d="m3 6 1.6 1.6L8 4.2M3 13l1.6 1.6L8 11.2" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 6h10M11 13h10M5 19.5h16" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`),
     gear: (w, c = 'currentColor') => sv(w, `<path d="M10.3 2h3.4l.5 2.6 1.6.9 2.5-.9 1.7 2.9-2 1.8v1.8l2 1.8-1.7 2.9-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-2.9 2-1.8V9.3l-2-1.8 1.7-2.9 2.5.9 1.6-.9zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z" fill="${c}" fill-rule="evenodd"/>`),
     battery: (w, lvl, c = 'currentColor') => `<svg class="n-svg" width="${w * 1.5}" height="${w}" viewBox="0 0 36 24"><rect x="1" y="5" width="29" height="14" rx="4" fill="none" stroke="${c}" stroke-opacity=".45" stroke-width="1.6"/><rect x="3.2" y="7.2" width="${(24.6 * lvl / 100).toFixed(1)}" height="9.6" rx="2.2" fill="${c}"/><path d="M32 10v4" stroke="${c}" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>`,
@@ -272,6 +282,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     { t: 'Coastline', a: 'The Quiet Hours', c1: '#b0457f', c2: '#3a1430', len: 199 }
   ];
   const S = {
+    chat: [], aiBusy: false,
     open: false, tab: 'home', track: 1, playing: true, pos: 48,
     battery: 83, plugged: false, battFlashUntil: 0,
     acts: [],      // {id,title,detail,icon,tint,style:'agent'|'ring'|'timer',started,progress,end,total}
@@ -282,7 +293,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   let notes = [], notesTouched = false;
   const notch = $('#notch'), nb = $('#nb'), screen = $('#screen');
   const artBg = tr => `linear-gradient(135deg, ${tr.c1}, ${tr.c2})`;
-  const TABS = [['home', I.house], ['shelf', I.folder], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
+  const TABS = [['home', I.house], ['ai', I.sparkles], ['shelf', I.folder], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
 
   // panel ekranla birlikte ölçeklenir: ekran genişliği = 1512 pt
   // Ölçek: MacBook ekranı 1512 pt, harici ekran (XDR) demoda okunsun diye 1100 pt genişlikte kabul edilir
@@ -388,7 +399,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   // ------------------------------------------------------------------ açık panel
   function drawOpen() {
     const d = D(), body = L('open');
-    const key = ['o', lang, S.tab, S.track, S.playing, S.acts.map(a => a.id).join(), S.history.length, S.shelf.length, S.dragOver, S.clips.length, S.copied, notes.length, notes.filter(n => n.done).length, S.focusDone, S.unread, S.plugged, !!S.acts.find(a => a.id === 'odak')].join('|');
+    const key = ['o', lang, S.tab, S.track, S.playing, S.acts.map(a => a.id).join(), S.history.length, S.shelf.length, S.dragOver, S.clips.length, S.chat.length, S.aiBusy, S.copied, notes.length, notes.filter(n => n.done).length, S.focusDone, S.unread, S.plugged, !!S.acts.find(a => a.id === 'odak')].join('|');
     if (key !== lastKey) {
       lastKey = key;
       const focused = document.activeElement && document.activeElement.id === 'noteIn';
@@ -485,6 +496,14 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
         if (!S.clips.length) return `<div class="center">${I.clip(24, '#8e8e93')}<b>${d.clipEmpty}</b><small>${d.clipSub}</small></div>`;
         return `<div class="scroll" style="gap:4px">${S.clips.map((c, i) => `<button class="clip" data-clip="${i}"><span style="width:16px;display:grid;place-items:center">${S.copied === i ? I.check(11, '#30d158') : I.copy(11, '#8e8e93')}</span><span class="ct">${esc(c.text.replace(/\s+/g, ' ').trim())}</span><span class="tm">${tm(c.at)}</span></button>`).join('')}</div>
           <button class="clear" data-clear="clips">${d.clear}</button>`;
+      case 'ai': return `<div class="ai">
+          <div class="ai-hdr">${I.sparkles(10, '#ff9f0a')}<b>Claude</b><span>claude-opus-5-5</span></div>
+          ${S.chat.length ? `<div class="scroll ai-log" id="aiLog">${S.chat.map((c, i) => c.role === 'user'
+            ? `<div class="ai-u">${esc(c.t)}</div>`
+            : `<div class="ai-a">${I.sparkles(10, '#ff9f0a')}<span ${i === S.chat.length - 1 ? 'id="aiLast"' : ''}>${esc(c.t) || '<i class="dots"><i></i><i></i><i></i></i>'}</span></div>`).join('')}</div>`
+            : `<div class="center"><b>${d.aiEmpty}</b><small>${d.aiSub}</small></div>`}
+          <form class="ai-in" id="aiForm"><input id="aiIn" maxlength="200" autocomplete="off" placeholder="${d.aiPh}"><button>${I.arrowUp(11, '#000')}</button></form>
+        </div>`;
       case 'notes': return `<div class="notes">
           <form class="nin" id="noteForm">${I.plus(13)}<input id="noteIn" maxlength="80" autocomplete="off" placeholder="${d.notePh}"></form>
           ${notes.length ? `<div class="scroll">${notes.map((n, i) => `<div class="note ${n.done ? 'done' : ''}"><button data-note="${i}">${n.done ? I.check(14, '#30d158') : I.circle(14, '#8e8e93')}</button><span class="nt">${esc(n.t)}</span><button class="del" data-del="${i}">${I.trash(11)}</button></div>`).join('')}</div>`
@@ -509,6 +528,21 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
       const i = +b.dataset.clip; try { navigator.clipboard.writeText(S.clips[i].text); } catch (_) {}
       S.copied = i; render(); setTimeout(() => { if (S.copied === i) { S.copied = null; render(); } }, 1200);
     });
+    const af = $('#aiForm');
+    if (af) {
+      const log = $('#aiLog'); if (log) log.scrollTop = log.scrollHeight;
+      af.onsubmit = e => {
+        e.preventDefault(); const v = $('#aiIn').value.trim(); if (!v || S.aiBusy) return;
+        S.chat.push({ role: 'user', t: v }, { role: 'assistant', t: '' }); S.aiBusy = true; render();
+        const full = D().aiReply, last = S.chat[S.chat.length - 1]; let i = 0;
+        setTimeout(function type() {
+          i = Math.min(full.length, i + 3); last.t = full.slice(0, i);
+          const el = $('#aiLast'); if (el) el.textContent = last.t;
+          const lg = $('#aiLog'); if (lg) lg.scrollTop = lg.scrollHeight;
+          if (i < full.length) setTimeout(type, 18); else { S.aiBusy = false; render(); const ai = $('#aiIn'); ai && ai.focus(); }
+        }, 650);
+      };
+    }
     const nf = $('#noteForm');
     if (nf) nf.onsubmit = e => { e.preventDefault(); const v = $('#noteIn').value.trim(); if (!v) return; notesTouched = true; notes.unshift({ t: v, done: false }); render(); const ni = $('#noteIn'); ni && ni.focus(); };
     body.querySelectorAll('[data-note]').forEach(b => b.onclick = () => { notesTouched = true; notes[+b.dataset.note].done = !notes[+b.dataset.note].done; render(); });

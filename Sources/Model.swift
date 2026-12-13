@@ -4,11 +4,12 @@ import SwiftUI
 enum NotchState { case closed, open }
 
 enum Tab: String, CaseIterable, Identifiable {
-    case home, shelf, activity, focus, clipboard, notes
+    case home, ai, shelf, activity, focus, clipboard, notes
     var id: String { rawValue }
     var icon: String {
         switch self {
         case .home: return "house.fill"
+        case .ai: return "sparkles"
         case .shelf: return "folder.fill"
         case .activity: return "bell.fill"
         case .focus: return "timer"
@@ -19,6 +20,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .home: return "Ana"
+        case .ai: return "Sor"
         case .shelf: return "Dosyalar"
         case .activity: return "Etkinlik"
         case .focus: return "Odak"
@@ -75,6 +77,9 @@ struct BatteryInfo: Equatable {
 final class NotchModel: ObservableObject {
     @Published var state: NotchState = .closed
     @Published var tab: Tab = .home
+    @Published var focusAI = false      // Sor sekmesindeki yazı alanına odaklan
+    @Published var pinned = false       // kısayolla açıldı: fare uzaklaşınca kapanmasın
+    let chat = AIChat()
     @Published var notch = CGSize(width: 200, height: 32)
     /// Çentiksiz ekranda (harici ekran) tepeden biraz aşağıda yüzen kapsül
     @Published var island = false

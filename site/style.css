@@ -416,3 +416,25 @@ body, .top, .feat, .chip, .composer { transition: background-color .25s, border-
 .notch.island::before, .notch.island::after { display: none; }
 .xscreen .coach { top: 13cqw; }
 .notch.island .nb { box-shadow: 0 0 0 1px rgba(255,255,255,.16) inset; }
+
+/* ---------- demo: Sor sekmesi ---------- */
+.ai { display: flex; flex-direction: column; gap: 6px; height: 100%; }
+.ai-hdr { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #fff; flex: none; }
+.ai-hdr span { color: rgba(255,255,255,.45); margin-left: 2px; }
+.ai-log { gap: 8px; flex: 1; min-height: 0; }
+.ai .center { flex: 1; }
+.ai-u { align-self: flex-end; max-width: 75%; background: rgba(255,255,255,.14); color: #fff; font-size: 12.5px; padding: 6px 10px; border-radius: 12px; }
+.ai-a { display: flex; gap: 8px; align-items: flex-start; color: rgba(255,255,255,.92); font-size: 12.5px; line-height: 1.4; }
+.ai-a svg { flex: none; margin-top: 3px; }
+.ai-in { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 12px; border-radius: 15px; background: rgba(255,255,255,.08); flex: none; }
+.ai-in input { flex: 1; background: none; border: 0; outline: none; color: #fff; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; }
+.ai-in input::placeholder { color: #8e8e93; }
+.ai-in button { width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+.dots { display: inline-flex; gap: 3px; padding-top: 5px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: .3; animation: dot 0.9s infinite; }
+.dots i:nth-child(2) { animation-delay: .3s; } .dots i:nth-child(3) { animation-delay: .6s; }
+@keyframes dot { 0%, 100% { opacity: .3 } 33% { opacity: .9 } }
+.feat.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 240px 1fr; gap: 6px 22px; align-items: center; }
+.feat.wide .mini { grid-row: span 2; margin: 0; }
+.feat.wide h3, .feat.wide p { margin: 0; }
+@media (max-width: 700px) { .feat.wide { grid-template-columns: 1fr; } .feat.wide .mini { grid-row: auto; } }

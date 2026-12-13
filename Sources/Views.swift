@@ -275,6 +275,7 @@ struct OpenView: View {
             Group {
                 switch m.tab {
                 case .home: HomeView(m: m)
+                case .ai: AIView(m: m, chat: m.chat)
                 case .shelf: ShelfView(m: m)
                 case .activity: ActivityTab(m: m)
                 case .focus: FocusView(m: m)

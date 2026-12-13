@@ -11,7 +11,7 @@
 
 ---
 
-Overhead ekranın tepesinde, kameranın olduğu siyah alanda yaşar. Fareyi oraya götürünce açılır; çalan şarkı, saat, pil, odak sayacı, pano geçmişi, notlar ve sürükleyip bıraktığın dosyalar oradadır. Kapalıyken de boş durmaz: şarkı değişince, şarj takılınca, bir derleme bitince ya da Claude işini tamamlayınca çentik kısa bir animasyonla haber verir.
+Overhead ekranın tepesinde, kameranın olduğu siyah alanda yaşar. Fareyi oraya götürünce açılır; yapay zekâ sohbeti, çalan şarkı, saat, pil, odak sayacı, pano geçmişi, notlar ve sürükleyip bıraktığın dosyalar oradadır. Kapalıyken de boş durmaz: şarkı değişince, şarj takılınca, bir derleme bitince ya da Claude işini tamamlayınca çentik kısa bir animasyonla haber verir.
 
 En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırlık bir komutla çentiğe ilerleme çubuğu, geri sayım ya da durum gönderebiliyor. iPhone'daki Live Activities'in Mac'e gelmiş hali gibi düşünebilirsin.
 
@@ -21,6 +21,7 @@ En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırl
 
 | | |
 |---|---|
+| **Sor (yapay zekâ)** | Her yerde **⌥ Boşluk**'a bas, çentikte sohbet aç. Claude, OpenAI, Gemini, OpenRouter, Groq, DeepSeek, Mistral, Grok, Ollama, LM Studio ya da OpenAI uyumlu herhangi bir servis. Claude Code kuruluysa anahtar gerekmez. |
 | **Müzik** | Apple Music, Spotify ve Safari / Chrome / Brave'de açık YouTube. Kapak, süre çubuğu, oynat/durdur, sonraki. |
 | **Canlı etkinlikler** | Betiklerden gelen ilerleme, geri sayım ve durumlar. Bitince bildirim ve ses. |
 | **Claude Code takibi** | Claude çalışırken çentikte dönen bir işaret ve geçen süre. Senden izin isteyince ya da bitirince haber verir. |
@@ -128,7 +129,7 @@ site/              tanıtım sitesi
 
 ## Gizlilik
 
-Analitik yok, hesap yok. İnternete yalnızca şarkı kapağını indirmek için çıkıyor. Müzik bilgisi sadece açık olan uygulamalardan okunuyor; pano geçmişi bellekte duruyor ve uygulama kapanınca siliniyor.
+Analitik yok, hesap yok. İnternete yalnızca şarkı kapağını indirmek için ve Sor sekmesinde senin seçtiğin yapay zekâ sağlayıcısına mesaj göndermek için çıkıyor. API anahtarları macOS Anahtar Zinciri'nde saklanır, sohbetler diske yazılmaz. Müzik bilgisi sadece açık olan uygulamalardan okunuyor; pano geçmişi bellekte duruyor ve uygulama kapanınca siliniyor.
 
 ## Yapılacaklar
 

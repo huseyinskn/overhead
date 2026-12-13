@@ -1,4 +1,5 @@
 import AppKit
+import Carbon
 import SwiftUI
 
 // MARK: - Komut satırı: Overhead --bildir "Başlık" "Mesaj" [sf.symbol]
@@ -72,6 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var halfTicks = 0
     var hoverSince: Date?
     var leaveSince: Date?
+    var hotKeyRef: EventHotKeyRef?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSAppleEventManager.shared().setEventHandler(
@@ -101,6 +103,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.orderFrontRegardless()
 
         model.requestClose = { [weak self] in self?.close() }
+        model.chat.onReply = { [weak self] text in
+            guard let self, self.model.state == .closed || self.model.tab != .ai else { return }
+            let one = text.replacingOccurrences(of: "\n", with: " ")
+            self.model.post(NotchNotification(title: "Yanıt hazır", body: String(one.prefix(80)),
+                                              icon: "sparkles", tint: .orange))
+        }
+        NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: panel, queue: .main) { [weak self] _ in
+            self?.model.pinned = false
+        }
+        registerHotKey()
         model.media = MediaController(model: model)
         model.media.start()
         battery = BatteryMonitor(model: model)
@@ -202,10 +214,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             } else { hoverSince = nil }
         case .open:
             hoverSince = nil
-            if pressed || visible.insetBy(dx: -14, dy: -14).contains(p) {
+            if model.pinned || pressed || visible.insetBy(dx: -14, dy: -14).contains(p) {
                 leaveSince = nil
             } else if let since = leaveSince {
-                if Date().timeIntervalSince(since) > 0.3 { close() }
+                // Sohbet ederken fare biraz kaçarsa hemen kapanmasın
+                if Date().timeIntervalSince(since) > (model.tab == .ai ? 1.0 : 0.3) { close() }
             } else { leaveSince = Date() }
         }
         let shouldIgnore = !visible.contains(p)
@@ -221,8 +234,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
     }
 
+    // ⌥ Boşluk: her yerden Sor sekmesini açar, tekrar basınca kapatır
+    func registerHotKey() {
+        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, ud in
+            guard let ud else { return noErr }
+            let me = Unmanaged<AppDelegate>.fromOpaque(ud).takeUnretainedValue()
+            DispatchQueue.main.async { me.toggleAI() }
+            return noErr
+        }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), nil)
+        let id = EventHotKeyID(signature: OSType(0x4F564844), id: 1)
+        RegisterEventHotKey(UInt32(kVK_Space), UInt32(optionKey), id, GetApplicationEventTarget(), 0, &hotKeyRef)
+    }
+
+    func toggleAI() {
+        if model.state == .open && (model.pinned || model.tab == .ai) { model.pinned = false; close(); return }
+        if model.state == .closed { layoutPanel(on: screenUnderMouse()) }
+        withAnimation(.spring(response: 0.42, dampingFraction: 0.8)) {
+            model.tab = .ai
+            model.state = .open
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        panel.makeKeyAndOrderFront(nil)
+        model.pinned = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.model.focusAI = true }
+    }
+
     func close() {
         leaveSince = nil
+        model.pinned = false
         if panel.isKeyWindow {
             // Not yazarken klavyeyi aldıysak öndeki uygulamaya geri ver
             panel.orderOut(nil)
