@@ -48,7 +48,7 @@
         days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
         shortDays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-        battery: 'Battery', charging: 'Charging', focus: 'Focus', agent: 'Agent',
+        min: 'min', battery: 'Battery', charging: 'Charging', focus: 'Focus', agent: 'Agent',
         shelfEmpty: 'Drag files here', shelfHint: 'They stay here until you need them',
         noAct: 'No live activities', noActSub: 'Try the buttons under the Mac',
         running: 'Running', history: 'Recent',
@@ -107,7 +107,7 @@
         days: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
         months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
         shortDays: ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'],
-        battery: 'Pil', charging: 'Şarj oluyor', focus: 'Odak', agent: 'Ajan',
+        min: 'dk', battery: 'Pil', charging: 'Şarj oluyor', focus: 'Odak', agent: 'Ajan',
         shelfEmpty: 'Dosyaları buraya sürükle', shelfHint: 'İhtiyacın olana kadar burada dururlar',
         noAct: 'Canlı etkinlik yok', noActSub: 'Mac’in altındaki düğmeleri dene',
         running: 'Çalışıyor', history: 'Son',
@@ -398,7 +398,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
       <div class="focus">
         <div class="big"><span id="fRing"></span><div><div><b id="fTime"></b><small>${S.focus.running ? d.focusRun : d.focusIdle}</small></div></div></div>
         <div class="acts">
-          ${[25, 50, 5].map(m => `<button class="pill" data-focus="${m}">${m} min</button>`).join('')}
+          ${[25, 50, 5].map(m => `<button class="pill" data-focus="${m}">${m} ${d.min}</button>`).join('')}
           <button class="pill" data-focus="toggle">${S.focus.running ? d.stop : d.start}</button>
           <p>${d.focusSub}</p>
         </div>
@@ -521,8 +521,13 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   $$('.chip').forEach(c => c.addEventListener('click', () => {
     hideCoach();
     ({ claude: startClaude, build: startBuild, track: () => media('next'), plug, focus: () => startFocus(25) })[c.dataset.act]();
-    if (window.innerWidth < 900) $('.mbp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showNotch();
   }));
+  // çentik ekranda görünmüyorsa Mac'i görünür yap
+  function showNotch() {
+    const r = notch.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight) scrollTo({ top: scrollY + $('.mbp').getBoundingClientRect().top - 90, behavior: 'smooth' });
+  }
   const compose = $('#composeIn');
   function updateUrlPreview() {
     const v = compose.value.trim() || (lang === 'tr' ? 'Merhaba' : 'Hello');
@@ -533,7 +538,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   $('#composer').addEventListener('submit', e => {
     e.preventDefault();
     const v = compose.value.trim() || (lang === 'tr' ? 'Merhaba' : 'Hello');
-    hideCoach();
+    hideCoach(); showNotch();
     post({ title: v, body: D().you, icon: 'bell', color: '#0a84ff', tag: D().notifT });
     compose.value = ''; updateUrlPreview();
   });
@@ -546,7 +551,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   }
   $('#codeTabs').addEventListener('click', e => { const b = e.target.closest('[data-code]'); if (b) { codeTab = b.dataset.code; renderCode(); } });
   $('#runCode').addEventListener('click', () => {
-    $('.mbp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showNotch();
     setTimeout(() => {
       if (codeTab === 'shell') { post({ title: lang === 'tr' ? 'Yayında' : 'Deploy', body: lang === 'tr' ? 'Site güncellendi' : 'Production is live', icon: 'check', color: '#34c759', tag: D().notifT }); startBuild(); }
       else if (codeTab === 'claude') startClaude();

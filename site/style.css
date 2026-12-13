@@ -13,7 +13,8 @@
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; overflow-x: clip; }
+body { overflow-x: clip; }
 body {
   background: var(--bg); color: var(--ink);
   font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
@@ -75,7 +76,7 @@ input { font: inherit; color: inherit; }
 
 /* ---------- MacBook ---------- */
 .stage { padding: 56px 0 0; }
-.mbp { width: min(1040px, 100%); margin: 0 auto; position: relative; }
+.mbp { width: min(960px, 86%); margin: 0 auto; position: relative; }
 .mbp .rim {
   border-radius: 22px 22px 6px 6px / 22px 22px 6px 6px;
   padding: 3px;
