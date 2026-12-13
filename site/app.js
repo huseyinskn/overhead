@@ -13,7 +13,7 @@
       'hero.meta': 'macOS 14+ · Apple Silicon and Intel · 1 MB',
       'mb.file': 'Shell', 'mb.edit': 'Edit', 'mb.view': 'View', 'mb.window': 'Window',
       'finder.title': 'Downloads', 'finder.tip': 'Drag a file onto the notch',
-      'demo.coach': 'Try it: hover over the notch', 'demo.now': 'now',
+      'demo.coach': 'Try it: hover over the notch, or drop a file from your computer on it', 'demo.now': 'now',
       'play.label': 'Or send something to the notch yourself',
       'play.claude': 'Claude task', 'play.build': 'Build progress', 'play.track': 'Next song', 'play.plug': 'Plug in charger', 'play.focus': 'Focus 25 min',
       'play.placeholder': 'Write a notification…', 'play.send': 'Send to notch',
@@ -44,24 +44,22 @@
       'foot.copy': '© 2026 Overhead · Open source under MIT', 'foot.apple': 'Not affiliated with Apple. MacBook is a trademark of Apple Inc.',
       // demo içi
       d: {
-        tabs: ['Home', 'Shelf', 'Activity', 'Focus', 'Notes'],
-        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-        shortDays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-        min: 'min', battery: 'Battery', charging: 'Charging', focus: 'Focus', agent: 'Agent',
-        shelfEmpty: 'Drag files here', shelfHint: 'They stay here until you need them',
-        noAct: 'No live activities', noActSub: 'Try the buttons under the Mac',
-        running: 'Running', history: 'Recent',
-        focusIdle: 'Ready', focusRun: 'left', focusDone: 'Session complete', focusSub: 'The notch shows the time left while you work.',
-        start: 'Start', stop: 'Stop', reset: 'Reset',
-        notePh: 'New note… press Enter',
-        notes: ['Reply to the design feedback', 'Push v0.3 tag', 'Buy coffee beans'],
-        claudeT: 'Claude Code', claudeW: 'Working on the refactor', claudeDone: 'Claude is done', claudeDoneB: 'Refactor finished, 12 files changed',
-        buildT: 'Build', buildW: 'Compiling Overhead', buildDone: 'Build succeeded', buildDoneB: 'Overhead.app is ready',
-        plug: 'Charger connected', nowPlaying: 'Now playing',
-        notifT: 'Notification', you: 'Sent from overhead-gold.vercel.app',
-        shelfAdded: 'Added to shelf', focusEnd: 'Focus session done', focusEndB: 'Time for a short break',
-        termLines: ['<span class="p">~</span> overhead://notify?title=Hello', '<span class="dim">→ banner shown in the notch</span>', '', '<span class="p">~</span> claude <span class="dim">"clean up the settings view"</span>', '<span class="c">✻</span> <span class="dim">Working…</span>']
+        tabs: { home: 'Home', shelf: 'Shelf', activity: 'Activity', focus: 'Focus', clipboard: 'Clipboard', notes: 'Notes' },
+        now: 'now', nowPlaying: 'Now playing', live: 'live', live2: 'LIVE', notifs: 'NOTIFICATIONS', clear: 'Clear',
+        g: ['Good morning', 'Good afternoon', 'Good evening', 'Good night'],
+        focus: 'Focus', brk: 'Break', ready: 'Ready', stop: 'Stop',
+        f25: '25 min focus', f50: '50 min', f5: '5 min break',
+        fNone: 'No focus sessions yet today', fDone: '{n} focus sessions done today', fHint: 'The timer also shows in the closed notch',
+        shelfEmpty: 'Drag files here', shelfSub: 'Drag them back out wherever you need them',
+        noAct: 'No live activities or notifications', noActCode: 'open -g "overhead://activity?id=x&title=Build&progress=40"',
+        demo: 'Start demo', test: 'Test notification', testT: 'Test notification', testB: 'Overhead is working',
+        clipEmpty: 'Text you copy shows up here', clipSub: 'Click to copy again. Items from password managers are never saved.',
+        notePh: 'New note or to-do… (Enter)', noNotes: 'No notes yet',
+        notes: ['Reply to the design feedback', 'Push the v0.3 tag', 'Buy coffee beans'],
+        claudeT: 'Claude is working', claudeW: 'Cleaning up the settings view', claudeDone: 'Claude is done', claudeDoneB: '12 files changed',
+        buildT: 'Build', buildW: 'Compiling Overhead', buildDone: 'Build finished', buildDoneB: 'Overhead.app is ready',
+        dlT: 'Downloading file', dlDone: 'Download complete', dlDoneB: 'overhead-demo.zip is ready',
+        focusEnd: 'Focus session done', focusEndB: 'Time for a short break', you: 'Sent from the website'
       }
     },
     tr: {
@@ -73,7 +71,7 @@
       'hero.meta': 'macOS 14+ · Apple Silicon ve Intel · 1 MB',
       'mb.file': 'Kabuk', 'mb.edit': 'Düzen', 'mb.view': 'Görüntü', 'mb.window': 'Pencere',
       'finder.title': 'İndirilenler', 'finder.tip': 'Bir dosyayı çentiğe sürükle',
-      'demo.coach': 'Dene: fareyi çentiğin üstüne getir', 'demo.now': 'şimdi',
+      'demo.coach': 'Dene: fareyi çentiğe getir ya da bilgisayarından bir dosya bırak', 'demo.now': 'şimdi',
       'play.label': 'Ya da çentiğe kendin bir şey gönder',
       'play.claude': 'Claude görevi', 'play.build': 'Derleme ilerlemesi', 'play.track': 'Sonraki şarkı', 'play.plug': 'Şarjı tak', 'play.focus': '25 dk odaklan',
       'play.placeholder': 'Bir bildirim yaz…', 'play.send': 'Çentiğe gönder',
@@ -103,24 +101,22 @@
       'foot.product': 'Ürün', 'foot.releases': 'Sürümler', 'foot.project': 'Proje', 'foot.issues': 'Hata bildir', 'foot.license': 'MIT lisansı', 'foot.lang': 'Dil',
       'foot.copy': '© 2026 Overhead · MIT lisanslı açık kaynak', 'foot.apple': 'Apple ile bağlantısı yoktur. MacBook, Apple Inc.’in ticari markasıdır.',
       d: {
-        tabs: ['Ana', 'Raf', 'Etkinlik', 'Odak', 'Notlar'],
-        days: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
-        months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
-        shortDays: ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'],
-        min: 'dk', battery: 'Pil', charging: 'Şarj oluyor', focus: 'Odak', agent: 'Ajan',
-        shelfEmpty: 'Dosyaları buraya sürükle', shelfHint: 'İhtiyacın olana kadar burada dururlar',
-        noAct: 'Canlı etkinlik yok', noActSub: 'Mac’in altındaki düğmeleri dene',
-        running: 'Çalışıyor', history: 'Son',
-        focusIdle: 'Hazır', focusRun: 'kaldı', focusDone: 'Seans bitti', focusSub: 'Sen çalışırken çentik kalan süreyi gösterir.',
-        start: 'Başlat', stop: 'Durdur', reset: 'Sıfırla',
-        notePh: 'Yeni not… Enter’a bas',
+        tabs: { home: 'Ana', shelf: 'Raf', activity: 'Etkinlik', focus: 'Odak', clipboard: 'Pano', notes: 'Notlar' },
+        now: 'şimdi', nowPlaying: 'Şimdi çalıyor', live: 'canlı', live2: 'CANLI', notifs: 'BİLDİRİMLER', clear: 'Temizle',
+        g: ['Günaydın', 'İyi günler', 'İyi akşamlar', 'İyi geceler'],
+        focus: 'Odak', brk: 'Mola', ready: 'Hazır', stop: 'Durdur',
+        f25: '25 dk odak', f50: '50 dk', f5: '5 dk mola',
+        fNone: 'Bugün henüz odak turu yok', fDone: 'Bugün {n} odak turu tamamlandı', fHint: 'Sayaç kapalı çentikte de görünür',
+        shelfEmpty: 'Dosyaları buraya sürükle', shelfSub: 'Sonra istediğin yere geri sürükleyebilirsin',
+        noAct: 'Canlı etkinlik ya da bildirim yok', noActCode: 'open -g "overhead://etkinlik?id=x&baslik=Derleme&ilerleme=40"',
+        demo: 'Demo başlat', test: 'Test bildirimi', testT: 'Test bildirimi', testB: 'Overhead çalışıyor',
+        clipEmpty: 'Kopyaladığın metinler burada görünür', clipSub: 'Tıklayınca tekrar kopyalanır. Parola yöneticilerinden kopyalananlar kaydedilmez.',
+        notePh: 'Yeni not ya da yapılacak iş… (Enter)', noNotes: 'Henüz not yok',
         notes: ['Tasarım geri bildirimine cevap ver', 'v0.3 etiketini gönder', 'Kahve çekirdeği al'],
-        claudeT: 'Claude Code', claudeW: 'Yeniden düzenleme yapıyor', claudeDone: 'Claude bitirdi', claudeDoneB: 'Düzenleme tamam, 12 dosya değişti',
-        buildT: 'Derleme', buildW: 'Overhead derleniyor', buildDone: 'Derleme başarılı', buildDoneB: 'Overhead.app hazır',
-        plug: 'Şarj takıldı', nowPlaying: 'Şimdi çalıyor',
-        notifT: 'Bildirim', you: 'overhead-gold.vercel.app’ten gönderildi',
-        shelfAdded: 'Rafa eklendi', focusEnd: 'Odak seansı bitti', focusEndB: 'Kısa bir mola zamanı',
-        termLines: ['<span class="p">~</span> overhead://bildir?baslik=Merhaba', '<span class="dim">→ çentikte afiş gösterildi</span>', '', '<span class="p">~</span> claude <span class="dim">"ayarlar ekranını toparla"</span>', '<span class="c">✻</span> <span class="dim">Çalışıyor…</span>']
+        claudeT: 'Claude çalışıyor', claudeW: 'Ayarlar ekranını topluyor', claudeDone: 'Claude bitirdi', claudeDoneB: '12 dosya değişti',
+        buildT: 'Derleme', buildW: 'Overhead derleniyor', buildDone: 'Derleme bitti', buildDoneB: 'Overhead.app hazır',
+        dlT: 'Dosya indiriliyor', dlDone: 'İndirme tamamlandı', dlDoneB: 'overhead-demo.zip hazır',
+        focusEnd: 'Odak turu bitti', focusEndB: 'Kısa bir mola zamanı', you: 'Siteden gönderildi'
       }
     }
   };
@@ -194,7 +190,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
     
     if (!notesTouched) notes = D().notes.map((t, i) => ({ t, done: i === 2 }));
-    renderCode(); updateUrlPreview(); renderClock(); render();
+    renderCode(); updateUrlPreview(); lastMode = ""; render();
   }
 
   function initialLang() {
@@ -215,31 +211,53 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     }).catch(() => {});
   }
 
-  // ------------------------------------------------------------------ simgeler
-  const ICON = {
-    spark: c => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M12 1.5l2.1 7.4 7.4 2.1-7.4 2.1L12 20.5l-2.1-7.4L2.5 11l7.4-2.1z"/></svg>`,
-    bolt: c => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>`,
-    note: c => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.5l10-2v10a2.5 2.5 0 1 1-2-2.45V7.3L9 8.5z"/></svg>`,
-    bell: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>`,
-    check: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
-    timer: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>`,
-    tray: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M4 13h4l1 3h6l1-3h4M4 13l2.5-7h11L20 13v6H4z"/></svg>`,
-    home: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>`,
-    wave: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg>`,
-    list: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>`,
-    play: `<svg viewBox="0 0 24 24" fill="#000"><path d="M7 4.5v15l12.5-7.5z"/></svg>`,
-    pause: `<svg viewBox="0 0 24 24" fill="#000"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>`,
-    next: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 5v14l9-7zM13 5v14l9-7z"/></svg>`,
-    prev: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M20 5v14l-9-7zM11 5v14l-9-7z"/></svg>`
+  // ------------------------------------------------------------------ simgeler (SF Symbols benzeri)
+  const sv = (w, body, extra = '') => `<svg class="n-svg" width="${w}" height="${w}" viewBox="0 0 24 24" ${extra}>${body}</svg>`;
+  const I = {
+    house: (w, c = 'currentColor') => sv(w, `<path d="M3 11.2 12 3.5l9 7.7V20a1 1 0 0 1-1 1h-5.2v-6.2H9.2V21H4a1 1 0 0 1-1-1z" fill="${c}"/>`),
+    tray: (w, c = 'currentColor') => sv(w, `<path d="M5.5 4h13l3 9v6a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19v-6zm-.9 9h4.6l1.3 2.6h3l1.3-2.6h4.6L17.1 6H6.9z" fill="${c}" fill-rule="evenodd"/>`),
+    trayDown: (w, c = 'currentColor') => sv(w, `<path d="M11 2h2v7.2l2.6-2.6 1.4 1.4-5 5-5-5 1.4-1.4L11 9.2zM2.5 14h6l1.3 2.4h4.4l1.3-2.4h6V19A1.5 1.5 0 0 1 20 20.5H4A1.5 1.5 0 0 1 2.5 19z" fill="${c}"/>`),
+    bell: (w, c = 'currentColor') => sv(w, `<path d="M12 2.5a6 6 0 0 0-6 6V13l-2 3.2V17h16v-.8L18 13V8.5a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="${c}"/>`),
+    timer: (w, c = 'currentColor') => sv(w, `<circle cx="12" cy="13.5" r="7.5" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5" stroke="${c}" stroke-width="2.2" stroke-linecap="round" fill="none"/>`),
+    clip: (w, c = 'currentColor') => sv(w, `<path d="M9 2.5h6a1 1 0 0 1 1 1V5h2a1.5 1.5 0 0 1 1.5 1.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V6.5A1.5 1.5 0 0 1 6 5h2V3.5a1 1 0 0 1 1-1zm0 2v2h6v-2z" fill="${c}" fill-rule="evenodd"/>`),
+    checklist: (w, c = 'currentColor') => sv(w, `<path d="m3 6 1.6 1.6L8 4.2M3 13l1.6 1.6L8 11.2" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 6h10M11 13h10M5 19.5h16" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`),
+    gear: (w, c = 'currentColor') => sv(w, `<path d="M10.3 2h3.4l.5 2.6 1.6.9 2.5-.9 1.7 2.9-2 1.8v1.8l2 1.8-1.7 2.9-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-2.9 2-1.8V9.3l-2-1.8 1.7-2.9 2.5.9 1.6-.9zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z" fill="${c}" fill-rule="evenodd"/>`),
+    battery: (w, lvl, c = 'currentColor') => `<svg class="n-svg" width="${w * 1.5}" height="${w}" viewBox="0 0 36 24"><rect x="1" y="5" width="29" height="14" rx="4" fill="none" stroke="${c}" stroke-opacity=".45" stroke-width="1.6"/><rect x="3.2" y="7.2" width="${(24.6 * lvl / 100).toFixed(1)}" height="9.6" rx="2.2" fill="${c}"/><path d="M32 10v4" stroke="${c}" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>`,
+    bolt: (w, c = 'currentColor') => sv(w, `<path d="M13.5 1.5 4.5 13.5h6.3L9.5 22.5l9-12h-6.3z" fill="${c}"/>`),
+    sparkle: (w, c = 'currentColor') => sv(w, `<path d="M12 1.5c.6 4.9 2.6 8.3 10 10.5-7.4 2.2-9.4 5.6-10 10.5-.6-4.9-2.6-8.3-10-10.5C9.4 9.8 11.4 6.4 12 1.5z" fill="${c}"/>`),
+    check: (w, c = 'currentColor') => sv(w, `<circle cx="12" cy="12" r="10" fill="${c}"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    circle: (w, c = 'currentColor') => sv(w, `<circle cx="12" cy="12" r="9" fill="none" stroke="${c}" stroke-width="2"/>`),
+    note: (w, c = 'currentColor') => sv(w, `<path d="M9 17.5a2.8 2.8 0 1 1-2-2.7V5.5l11-2.2v11.2a2.8 2.8 0 1 1-2-2.7V6.6L9 8z" fill="${c}"/>`),
+    play: (w, c = '#000') => sv(w, `<path d="M7 3.8v16.4L20.5 12z" fill="${c}"/>`),
+    pause: (w, c = '#000') => sv(w, `<rect x="5.5" y="3.5" width="4.6" height="17" rx="1.3" fill="${c}"/><rect x="13.9" y="3.5" width="4.6" height="17" rx="1.3" fill="${c}"/>`),
+    fwd: (w, c = 'currentColor') => sv(w, `<path d="M2 5v14l10-7zM12 5v14l10-7z" fill="${c}"/>`),
+    back: (w, c = 'currentColor') => sv(w, `<path d="M22 5v14l-10-7zM12 5v14L2 12z" fill="${c}"/>`),
+    brain: (w, c = 'currentColor') => sv(w, `<path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2.5 4.8A3 3 0 0 0 5 16a3 3 0 0 0 4 4h2V3.4A3 3 0 0 0 9 3zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2.5 4.8A3 3 0 0 1 19 16a3 3 0 0 1-4 4h-2V3.4A3 3 0 0 1 15 3z" fill="${c}"/>`),
+    flame: (w, c = 'currentColor') => sv(w, `<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-4.5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="${c}"/>`),
+    cup: (w, c = 'currentColor') => sv(w, `<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 1.5h1.5a2.5 2.5 0 0 1 0 5H17M3 21h16" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+    stop: (w, c = 'currentColor') => sv(w, `<rect x="5" y="5" width="14" height="14" rx="2.5" fill="${c}"/>`),
+    x: (w, c = 'currentColor') => sv(w, `<path d="M6 6l12 12M18 6 6 18" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`),
+    xcirc: (w, c = 'currentColor') => sv(w, `<circle cx="12" cy="12" r="10" fill="${c}"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>`),
+    trash: (w, c = 'currentColor') => sv(w, `<path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 14h9l1-14" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    plus: (w, c = 'currentColor') => sv(w, `<path d="M12 4v16M4 12h16" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`),
+    copy: (w, c = 'currentColor') => sv(w, `<rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="${c}" stroke-width="2"/><path d="M16 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.5" stroke="${c}" stroke-width="2" fill="none"/>`),
+    boltCircle: (w, c = 'currentColor') => sv(w, `<circle cx="12" cy="12" r="10" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M13 5.5 7.5 13h4l-1 5.5 5.5-7.5h-4z" fill="${c}"/>`),
+    doc: (w, ext, c) => `<svg class="n-svg" width="${w}" height="${w}" viewBox="0 0 44 44"><path d="M10 3h17l9 9v27a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#f2f2f4"/><path d="M27 3v7a2 2 0 0 0 2 2h7" fill="#d4d4d8"/><rect x="8" y="27" width="28" height="9" rx="1.5" fill="${c}"/><text x="22" y="34" text-anchor="middle" font-family="-apple-system,Helvetica,sans-serif" font-size="7" font-weight="700" fill="#fff">${ext}</text></svg>`
   };
-  const ring = (p, c, size = 24, w = 3) => {
+  const ICONS = { bell: I.bell, sparkle: I.sparkle, check: I.check, bolt: I.bolt, timer: I.timer, note: I.note, tray: I.tray, hand: I.bell };
+  const ringSvg = (size, f, c, w, track = .2) => {
     const r = (size - w) / 2, L = 2 * Math.PI * r;
-    return `<svg viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="${w}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - Math.max(0, Math.min(1, p)))}"/></svg>`;
+    return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${c}" stroke-opacity="${track}" stroke-width="${w}"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${(L * (1 - Math.max(0, Math.min(1, f)))).toFixed(2)}"/></svg>`;
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+  const pct = p => lang === 'tr' ? '%' + Math.round(p * 100) : Math.round(p * 100) + '%';
+  const tm = t => new Date(t).toLocaleTimeString(lang === 'tr' ? 'tr-TR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+  const EXT = { pdf: '#e5483b', png: '#2f8f6d', jpg: '#2f8f6d', jpeg: '#2f8f6d', heic: '#2f8f6d', webp: '#2f8f6d', gif: '#2f8f6d', mov: '#7d4cdb', mp4: '#7d4cdb', mp3: '#e0457b', wav: '#e0457b', zip: '#8a8a8e', dmg: '#8a8a8e', fig: '#a259ff', sketch: '#f7b500', doc: '#2b6cd4', docx: '#2b6cd4', pages: '#f08c00', key: '#2b6cd4', xls: '#1f8f4e', xlsx: '#1f8f4e', numbers: '#1f8f4e', txt: '#6e6e73', md: '#6e6e73', swift: '#f05138', js: '#d4b106', ts: '#3178c6', py: '#3572a5', html: '#e34c26', css: '#563d7c' };
+  const fileIcon = (name, w) => { const e = (name.split('.').pop() || '').toLowerCase(); const ext = name.includes('.') ? e.slice(0, 4).toUpperCase() : 'DOSYA'; return I.doc(w, ext, EXT[e] || '#6e6e73'); };
 
   // ------------------------------------------------------------------ durum
+  const N = { w: 202, h: 33 };
   const TRACKS = [
     { t: 'Late Night Drive', a: 'Analog Rooms', c1: '#c46a3d', c2: '#5a2a1a', len: 214 },
     { t: 'Paper Planes at Noon', a: 'Mira Holt', c1: '#3d6ec4', c2: '#1a2a5a', len: 187 },
@@ -247,287 +265,343 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     { t: 'Coastline', a: 'The Quiet Hours', c1: '#b0457f', c2: '#3a1430', len: 199 }
   ];
   const S = {
-    hover: false, tab: 0,
-    track: 0, playing: true, pos: 48,
-    battery: 83, charging: false, battFlashUntil: 0,
-    acts: [],            // {id,kind,title,detail,color,icon,start,dur,progress}
-    history: [],         // {title,body,icon,color,at}
-    banners: [], banner: null, bannerUntil: 0,
-    shelf: [],
-    focus: { len: 25 * 60, left: 25 * 60, running: false },
-    dragging: false
+    open: false, tab: 'home', track: 1, playing: true, pos: 48,
+    battery: 83, plugged: false, battFlashUntil: 0,
+    acts: [],      // {id,title,detail,icon,tint,style:'agent'|'ring'|'timer',started,progress,end,total}
+    history: [], queue: [], banner: null,
+    shelf: [], clips: [], copied: null,
+    focusDone: 0, unread: 0, dragOver: false
   };
   let notes = [], notesTouched = false;
-  const notch = $('#notch'), screen = $('#screen');
-
+  const notch = $('#notch'), nb = $('#nb'), screen = $('#screen');
   const artBg = tr => `linear-gradient(135deg, ${tr.c1}, ${tr.c2})`;
+  const TABS = [['home', I.house], ['shelf', I.tray], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
 
-  // ------------------------------------------------------------------ çentik modu
+  // panel ekranla birlikte ölçeklenir: ekran genişliği = 1512 pt
+  new ResizeObserver(() => notch.style.setProperty('--k', screen.clientWidth / 1512)).observe(screen);
+
+  nb.innerHTML = ['music', 'act', 'batt', 'banner', 'open'].map(l => `<div class="ly" data-l="${l}"></div>`).join('');
+  const L = l => nb.querySelector(`[data-l="${l}"]`);
+
+  // ------------------------------------------------------------------ boyut (uygulamadaki bodySize)
+  const battFlash = () => Date.now() < S.battFlashUntil;
   function mode() {
-    if (S.hover || S.dragging) return 'open';
+    if (S.open) return 'open';
     if (S.banner) return 'banner';
-    if (Date.now() < S.battFlashUntil) return 'battery';
-    if (S.acts.length || S.focus.running) return 'act';
+    if (battFlash()) return 'batt';
+    if (S.acts.length) return 'act';
     if (S.playing) return 'music';
     return 'idle';
   }
+  function size(m) {
+    switch (m) {
+      case 'open': return [700, N.h + 215];
+      case 'banner': return [Math.max(N.w + 230, 410), N.h + 64];
+      case 'batt': return [N.w + 132, N.h];
+      case 'act': return [N.w + 140, N.h];
+      case 'music': return [N.w + 84, N.h];
+      default: return [N.w, N.h];
+    }
+  }
 
-  let lastMode = '', lastTab = -1, lastBannerKey = '';
+  // ------------------------------------------------------------------ çizim
+  let lastMode = '', lastKey = '';
   function render() {
-    const m = mode();
+    const m = mode(), [w, h] = size(m), t = m === 'open' ? 14 : 6;
     if (m !== lastMode) {
-      notch.dataset.mode = m;
-      $$('.layer', notch).forEach(l => l.classList.toggle('on', l.dataset.l === m));
-      lastMode = m;
+      notch.style.width = (w + 2 * t) + 'px'; notch.style.height = h + 'px';
+      notch.style.setProperty('--t', t + 'px');
+      notch.style.setProperty('--b', (m === 'open' ? 28 : m === 'banner' ? 24 : 12) + 'px');
+      notch.classList.toggle('shadow', m === 'open' || m === 'banner');
+      nb.querySelectorAll('.ly').forEach(x => x.classList.toggle('on', x.dataset.l === m));
+      lastMode = m; lastKey = '';
     }
-    // küçük durumlar
-    const tr = TRACKS[S.track];
-    $('#sArt').style.background = artBg(tr);
-    $('#sBars').classList.toggle('paused', !S.playing);
-
-    const a = S.acts[0];
-    if (a) {
-      const el = elapsed(a);
-      if (a.kind === 'ring') { $('#aIcon').innerHTML = `<span class="ico">${ring(a.progress, a.color)}</span>`; $('#aText').innerHTML = `<span style="color:${a.color}">${Math.round(a.progress * 100)}%</span>`; }
-      else { $('#aIcon').innerHTML = `<span class="ico spin">${ICON.spark(a.color)}</span>`; $('#aText').innerHTML = `<span style="color:${a.color}">${mmss(el)}</span>`; }
-    } else if (S.focus.running) {
-      $('#aIcon').innerHTML = `<span class="ico">${ring(S.focus.left / S.focus.len, '#fff')}</span>`;
-      $('#aText').textContent = mmss(S.focus.left);
-    }
-    $('#bText').innerHTML = `<span style="color:#34c759">${S.battery}%</span>`;
-
-    if (S.banner) {
-      const b = S.banner, key = b.title + b.at;
-      if (key !== lastBannerKey) {
-        lastBannerKey = key;
-        $('#bnTag').textContent = b.tag || '';
-        $('#bnIcon').style.background = b.color + '33';
-        $('#bnIcon').innerHTML = ICON[b.icon] ? ICON[b.icon](b.color) : ICON.bell(b.color);
-        $('#bnTitle').textContent = b.title;
-        $('#bnBody').textContent = b.body || '';
-        const line = $('#bnLine');
-        line.style.transition = 'none'; line.style.width = '100%';
-        requestAnimationFrame(() => requestAnimationFrame(() => { line.style.transition = `width ${b.dur}ms linear`; line.style.width = '0%'; }));
-      }
-    }
-
-    // açık panel
-    if (m === 'open') {
-      if (lastTab !== S.tab || m !== render._m) renderTabs();
-      renderBody();
-    }
-    render._m = m;
-    $('#pBatt').textContent = (S.charging ? '⚡ ' : '') + S.battery + '%';
-    
+    if (m === 'music') drawMusic();
+    else if (m === 'act') drawAct();
+    else if (m === 'batt') drawBatt();
+    else if (m === 'open') drawOpen();
+    drawBars();
   }
 
-  const elapsed = a => (Date.now() - a.start) / 1000;
-
-  function renderTabs() {
-    const icons = [ICON.home, ICON.tray, ICON.wave, ICON.timer, ICON.list];
-    $('#tabs').innerHTML = D().tabs.map((t, i) =>
-      `<button data-tab="${i}" class="${i === S.tab ? 'on' : ''}">${icons[i](i === S.tab ? '#fff' : '#7c7c7c')}${t}${i === 2 && S.acts.length && S.tab !== 2 ? '<span class="badge"></span>' : ''}</button>`).join('');
-    lastTab = S.tab;
+  const barsHTML = c => `<div class="bars" style="color:${c}"><i></i><i></i><i></i><i></i></div>`;
+  function drawBars() {
+    const tt = performance.now() / 1000;
+    nb.querySelectorAll('.ly.on .bars').forEach(b => b.querySelectorAll('i').forEach((i, k) => {
+      const v = S.playing ? (Math.sin(tt * (4 + k * 1.3) + k * 1.7) + 1) / 2 : .1;
+      i.style.height = (3 + 11 * v) + 'px';
+    }));
   }
 
-  // gövdeyi her karede baştan yazmak yerine sadece değişen kısımları güncelle
-  let bodyKey = '';
-  function renderBody() {
-    const d = D(), body = $('#pBody');
-    const key = [lang, S.tab, S.track, S.playing, S.acts.map(a => a.id).join(), S.history.length, S.shelf.length, S.focus.running, notes.length, notes.filter(n => n.done).length, S.dragging].join('|');
-    if (key !== bodyKey) { bodyKey = key; body.innerHTML = tabHTML(S.tab, d); bindBody(); }
-    // canlı değerler
-    if (S.tab === 0) {
+  function drawMusic() {
+    const tr = TRACKS[S.track], key = 'm' + S.track;
+    if (key === lastKey) return; lastKey = key;
+    L('music').innerHTML = `<div class="side music"><div class="art" style="width:22px;height:22px;background:${artBg(tr)}">${I.note(9, 'rgba(255,255,255,.85)')}</div>${barsHTML('rgba(255,255,255,.8)')}</div>`;
+  }
+
+  // ActivityIcon: halka (ilerleme ya da kalan süre) + simge; ajan stilinde dönüp nabız atar
+  function actIcon(a, s) {
+    const f = frac(a), spin = a.style === 'agent';
+    const ic = ICONS[a.icon] || I.bell;
+    const inner = ic(Math.round(s * (f != null ? .42 : .72)), a.tint);
+    const anim = spin ? `style="animation:spin 4s linear infinite"` : '';
+    return `<div style="position:relative;width:${s}px;height:${s}px;display:grid;place-items:center">${f != null ? ringSvg(s, f, a.tint, Math.max(2, s * .11), .22).replace('class="ring"', 'class="ring" style="position:absolute;inset:0;transform:rotate(-90deg)"') : ''}<span ${anim} style="display:grid">${inner}</span></div>`;
+  }
+  const frac = a => a.end ? Math.max(0, (a.end - Date.now()) / 1000 / a.total) : a.progress != null ? a.progress : null;
+  const trail = a => a.end ? fmt((a.end - Date.now()) / 1000) : a.progress != null ? pct(a.progress) : fmt((Date.now() - a.started) / 1000);
+
+  function drawAct() {
+    const a = S.acts[0], key = 'a' + a.id + trail(a) + (frac(a) || 0).toFixed(2);
+    if (key === lastKey) return; lastKey = key;
+    L('act').innerHTML = `<div class="side act">${actIcon(a, 20)}<span class="tx" style="color:${a.tint}">${trail(a)}</span></div>`;
+  }
+  function drawBatt() {
+    const key = 'b' + S.battery; if (key === lastKey) return; lastKey = key;
+    L('batt').innerHTML = `<div class="side batt">${I.bolt(13, '#30d158')}<span class="tx">${pct(S.battery / 100)} ${I.battery(13, S.battery, '#30d158')}</span></div>`;
+  }
+
+  function drawBanner() {
+    const b = S.banner, d = D();
+    const ic = ICONS[b.icon] || I.bell;
+    L('banner').innerHTML = `
+      <div class="bn-top">${ic(12, b.tint)}<span>${b.music ? d.nowPlaying : d.now}</span></div>
+      <div class="bn-row">
+        ${b.art ? `<div class="bn-art" style="background:${b.art}">${I.note(16, 'rgba(255,255,255,.85)')}</div>` : `<div class="bn-ic" style="background:${b.tint}38">${ic(16, b.tint)}</div>`}
+        <div class="bn-tx"><b>${esc(b.title)}</b>${b.body ? `<small>${esc(b.body)}</small>` : ''}</div>
+        ${b.music ? barsHTML(b.tint) : ''}
+      </div>
+      <div class="bn-line"><i id="bnLine"></i></div>`;
+    const line = $('#bnLine');
+    requestAnimationFrame(() => requestAnimationFrame(() => { line.style.transition = `width ${b.dur}ms linear`; line.style.width = '0%'; }));
+  }
+
+  // ------------------------------------------------------------------ açık panel
+  function drawOpen() {
+    const d = D(), body = L('open');
+    const key = ['o', lang, S.tab, S.track, S.playing, S.acts.map(a => a.id).join(), S.history.length, S.shelf.length, S.dragOver, S.clips.length, S.copied, notes.length, notes.filter(n => n.done).length, S.focusDone, S.unread, S.plugged, !!S.acts.find(a => a.id === 'odak')].join('|');
+    if (key !== lastKey) {
+      lastKey = key;
+      const focused = document.activeElement && document.activeElement.id === 'noteIn';
+      body.innerHTML = `<div class="open">
+        <div class="hdr"><div class="l" id="oDate"></div><div class="gap"></div>
+          <div class="r"><span class="bt"><span id="oBatt"></span><span id="oBattI"></span></span><span style="color:#8e8e93;display:grid">${I.gear(13)}</span></div></div>
+        <div class="content">${tabHTML(d)}</div>
+        <div class="tabbar">${TABS.map(([id, ic]) => {
+          const on = S.tab === id;
+          const dot = id === 'activity' && !on ? (S.unread ? '#ff453a' : S.acts[0] ? S.acts[0].tint : '') : '';
+          return `<button class="tb ${on ? 'on' : ''}" data-tab="${id}">${ic(11)}${on ? `<span>${d.tabs[id]}</span>` : ''}${dot ? `<span class="dot" style="background:${dot}"></span>` : ''}</button>`;
+        }).join('')}</div></div>`;
+      bindOpen();
+      if (focused) { const ni = $('#noteIn'); ni && ni.focus(); }
+    }
+    // her karede değişen değerler
+    const n = new Date();
+    const dt = $('#oDate'); if (dt) dt.textContent = n.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+    const ob = $('#oBatt'); if (ob) ob.textContent = pct(S.battery / 100);
+    const obi = $('#oBattI'); if (obi) obi.innerHTML = I.battery(14, S.battery, S.plugged ? '#30d158' : S.battery <= 20 ? '#ff453a' : '#fff');
+    if (S.tab === 'home') {
       const tr = TRACKS[S.track];
-      const i = $('#mProg'); if (i) i.style.width = (S.pos / tr.len * 100) + '%';
-      const c = $('#mCur'); if (c) c.textContent = mmss(S.pos);
-      const now = new Date();
-      const ck = $('#cClock'); if (ck) ck.textContent = now.toLocaleTimeString(lang === 'tr' ? 'tr-TR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
-      const fr = $('#rFocus'); if (fr) fr.innerHTML = ring(S.focus.running ? S.focus.left / S.focus.len : 1, '#fff', 28, 3);
-      const fl = $('#rFocusL'); if (fl) fl.textContent = mmss(S.focus.left);
+      const p = $('#pProg'); if (p) p.style.width = (S.pos / tr.len * 100) + '%';
+      const c = $('#pCur'); if (c) c.textContent = fmt(S.pos);
+      const r = $('#pRem'); if (r) r.textContent = '-' + fmt(tr.len - S.pos);
+      const ck = $('#cClock'); if (ck) ck.textContent = tm(n);
+      const st = $('#stat'); if (st) st.innerHTML = statusHTML(d);
     }
-    if (S.tab === 2) S.acts.forEach(a => {
-      const el = $(`[data-act-time="${a.id}"]`);
-      if (el) el.textContent = a.kind === 'ring' ? Math.round(a.progress * 100) + '%' : mmss(elapsed(a));
-      const ic = $(`[data-act-ic="${a.id}"]`);
-      if (ic && a.kind === 'ring') ic.innerHTML = ring(a.progress, a.color, 22, 3);
+    if (S.tab === 'activity') S.acts.forEach(a => {
+      const tEl = body.querySelector(`[data-tr="${a.id}"]`); if (tEl) tEl.textContent = trail(a);
+      const iEl = body.querySelector(`[data-ai="${a.id}"]`); if (iEl && a.style !== 'agent') iEl.innerHTML = actIcon(a, 28);
     });
-    if (S.tab === 3) {
-      const r = $('#fRing'); if (r) r.innerHTML = ring(S.focus.left / S.focus.len, '#fff', 100, 6);
-      const t = $('#fTime'); if (t) t.textContent = mmss(S.focus.left);
-    }
+    if (S.tab === 'focus') { const f = $('#fr'); if (f) f.innerHTML = focusRing(d); }
   }
 
-  function tabHTML(tab, d) {
+  function statusHTML(d) {
+    const f = S.acts.find(a => a.id === 'odak');
+    const bt = S.plugged ? '#30d158' : S.battery <= 20 ? '#ff453a' : '#fff';
+    const mr = (fr, c, ic, lb, attr = '') => `<button class="mr" ${attr}><span class="rg">${ringSvg(32, fr, c, 3.5)}${ic}</span><span>${lb}</span></button>`;
+    return mr(S.battery / 100, bt, (S.plugged ? I.bolt : I.bolt)(11, bt), pct(S.battery / 100)) +
+      mr(f ? frac(f) : 0, '#fff', I.brain(11, '#fff'), f ? trail(f) : d.focus, 'data-go="focus"') +
+      mr(S.acts.length ? 1 : 0, '#fff', I.bolt(11, '#fff'), `${S.acts.length} ${d.live}`, 'data-go="activity"');
+  }
+  function focusRing(d) {
+    const f = S.acts.find(a => a.id === 'odak');
+    return `${ringSvg(120, f ? frac(f) : 1, '#fff', 8, .18)}<div><b>${f ? trail(f) : '25:00'}</b><small>${f ? esc(f.title) : d.ready}</small></div>`;
+  }
+
+  function tabHTML(d) {
     const tr = TRACKS[S.track];
-    if (tab === 0) return `
-      <div class="grid">
-        <div class="card music">
-          <div class="cover ${S.playing ? '' : 'paused'}" style="background:${artBg(tr)}"></div>
-          <div class="info">
-            <small>${d.nowPlaying}</small>
-            <b>${esc(tr.t)}</b><small>${esc(tr.a)}</small>
-            <div class="prog" id="mSeek"><i id="mProg"></i></div>
-            <div class="times"><span id="mCur">0:00</span><span>${mmss(tr.len)}</span></div>
-            <div class="ctl">
-              <button data-m="prev" aria-label="Previous">${ICON.prev}</button>
-              <button class="play" data-m="toggle" aria-label="Play/Pause">${S.playing ? ICON.pause : ICON.play}</button>
-              <button data-m="next" aria-label="Next">${ICON.next}</button>
+    switch (S.tab) {
+      case 'home': return `<div class="home">
+        <div class="card player">
+          <div class="cov ${S.playing ? '' : 'paused'}" style="background:${artBg(tr)}">${I.note(35, 'rgba(255,255,255,.85)')}</div>
+          <div class="meta">
+            <div class="t">${esc(tr.t)}</div><div class="a">${esc(tr.a)}</div>
+            <div class="scrub" id="scrub"><div><i id="pProg"></i></div></div>
+            <div class="times"><span id="pCur"></span><span id="pRem"></span></div>
+            <div class="ctrls">
+              <button class="c" data-m="prev">${I.back(13)}</button>
+              <button class="pp" data-m="toggle">${S.playing ? I.pause(14) : I.play(14)}</button>
+              <button class="c" data-m="next">${I.fwd(13)}</button>
+              <span class="sp"></span>${barsHTML('rgba(255,255,255,.6)')}
             </div>
           </div>
         </div>
-        <div class="side-col">
-          <div class="card clock"><b id="cClock"></b><small>${d.days[new Date().getDay()]}</small></div>
-          <div class="card rings">
-            <button data-goto="3"><span id="rFocus"></span><span id="rFocusL"></span></button>
-            <button><span>${ring(S.battery / 100, S.charging ? '#34c759' : '#fff', 28, 3)}</span>${S.battery}%</button>
-          </div>
-        </div>
-      </div>`;
-    if (tab === 1) {
-      const files = S.shelf.map(f => `<div class="shelf-file"><div class="doc" style="background:${f.color}"></div>${esc(f.name)}</div>`).join('');
-      return `<div class="drop ${S.dragging ? 'over' : ''}" id="dropZone">${files}<div class="hint">${S.shelf.length ? d.shelfHint : d.shelfEmpty}</div></div>`;
+        <div class="rcol">
+          <div class="card clock"><b id="cClock"></b><small>${greet(d)}</small></div>
+          <div class="card status" id="stat">${statusHTML(d)}</div>
+        </div></div>`;
+      case 'shelf': return `<div class="shelf ${S.dragOver ? 'tg' : ''}" id="shelf">
+          <svg class="dash"><rect x=".75" y=".75" width="calc(100% - 1.5px)" height="calc(100% - 1.5px)" rx="16" fill="none" stroke="rgba(255,255,255,${S.dragOver ? .5 : .18})" stroke-width="1.5" stroke-dasharray="6 5"/></svg>
+          ${S.shelf.length ? `<div class="items">${S.shelf.map((f, i) => `<div class="sitem" title="${esc(f.name)}">${fileIcon(f.name, 44)}<span>${esc(f.name)}</span></div>`).join('')}</div>
+            <button class="xbtn" data-clear="shelf">${I.xcirc(14, '#8e8e93')}</button>`
+          : `<div class="center">${I.trayDown(26)}<b>${d.shelfEmpty}</b><small>${d.shelfSub}</small></div>`}
+        </div>`;
+      case 'activity':
+        if (!S.acts.length && !S.history.length) return `<div class="center">${I.boltCircle(26, '#8e8e93')}<b>${d.noAct}</b><code>${d.noActCode}</code>
+          <div class="pills" style="margin-top:2px"><button class="pill" data-do="demo">${I.play(12, '#fff')}${d.demo}</button><button class="pill" data-do="test">${I.bell(12)}${d.test}</button></div></div>`;
+        return `<div class="scroll">
+          ${S.acts.length ? `<div class="sec">${d.live2}</div>` + S.acts.map(a => `<div class="row"><div class="ic" data-ai="${a.id}">${actIcon(a, 28)}</div><div class="tx"><b>${esc(a.title)}</b>${a.detail ? `<small>${esc(a.detail)}</small>` : ''}</div><span class="tr" data-tr="${a.id}" style="color:${a.tint}">${trail(a)}</span><button class="x" data-rm="${a.id}">${I.x(9)}</button></div>`).join('') : ''}
+          ${S.history.length ? `<div class="sec" style="${S.acts.length ? 'margin-top:4px' : ''}">${d.notifs}<button data-clear="history">${d.clear}</button></div>` + S.history.map(n => `<div class="row"><div class="ic circ" style="background:${n.tint}33">${(ICONS[n.icon] || I.bell)(12, n.tint)}</div><div class="tx"><b>${esc(n.title)}</b>${n.body ? `<small>${esc(n.body)}</small>` : ''}</div><span class="tm">${tm(n.at)}</span></div>`).join('') : ''}
+        </div>`;
+      case 'focus': {
+        const f = S.acts.find(a => a.id === 'odak');
+        return `<div class="focus"><div class="fring" id="fr">${focusRing(d)}</div>
+          <div class="fcol">
+            <div class="pills"><button class="pill" data-f="25">${I.brain(12)}${d.f25}</button><button class="pill" data-f="50">${I.flame(12)}${d.f50}</button></div>
+            <div class="pills"><button class="pill" data-f="5">${I.cup(12)}${d.f5}</button>${f ? `<button class="pill" data-f="stop">${I.stop(12)}${d.stop}</button>` : ''}</div>
+            <p>${S.focusDone ? d.fDone.replace('{n}', S.focusDone) : d.fNone}</p><p class="s">${d.fHint}</p>
+          </div></div>`;
+      }
+      case 'clipboard':
+        if (!S.clips.length) return `<div class="center">${I.clip(24, '#8e8e93')}<b>${d.clipEmpty}</b><small>${d.clipSub}</small></div>`;
+        return `<div class="scroll" style="gap:4px">${S.clips.map((c, i) => `<button class="clip" data-clip="${i}"><span style="width:16px;display:grid;place-items:center">${S.copied === i ? I.check(11, '#30d158') : I.copy(11, '#8e8e93')}</span><span class="ct">${esc(c.text.replace(/\s+/g, ' ').trim())}</span><span class="tm">${tm(c.at)}</span></button>`).join('')}</div>
+          <button class="clear" data-clear="clips">${d.clear}</button>`;
+      case 'notes': return `<div class="notes">
+          <form class="nin" id="noteForm">${I.plus(13)}<input id="noteIn" maxlength="80" autocomplete="off" placeholder="${d.notePh}"></form>
+          ${notes.length ? `<div class="scroll">${notes.map((n, i) => `<div class="note ${n.done ? 'done' : ''}"><button data-note="${i}">${n.done ? I.check(14, '#30d158') : I.circle(14, '#8e8e93')}</button><span class="nt">${esc(n.t)}</span><button class="del" data-del="${i}">${I.trash(11)}</button></div>`).join('')}</div>`
+          : `<div class="center"><small style="font-size:12px">${d.noNotes}</small></div>`}
+        </div>`;
     }
-    if (tab === 2) {
-      if (!S.acts.length && !S.history.length) return `<div class="empty"><div><b>${d.noAct}</b>${d.noActSub}</div></div>`;
-      const run = S.acts.map(a => `<div class="item"><div class="ic" style="background:${a.color}22" data-act-ic="${a.id}">${a.kind === 'ring' ? ring(a.progress, a.color, 22, 3) : `<span class="spin" style="display:grid">${ICON.spark(a.color)}</span>`}</div><div class="tx"><b>${esc(a.title)}</b><small>${esc(a.detail)}</small></div><span class="rt" data-act-time="${a.id}"></span></div>`).join('');
-      const hist = S.history.slice(0, 6).map(h => `<div class="item"><div class="ic" style="background:${h.color}22">${(ICON[h.icon] || ICON.bell)(h.color)}</div><div class="tx"><b>${esc(h.title)}</b><small>${esc(h.body || '')}</small></div><span class="rt">${new Date(h.at).toLocaleTimeString(lang === 'tr' ? 'tr-TR' : 'en-US', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('');
-      return `<div class="list">${run ? `<div class="label">${d.running}</div>${run}` : ''}${hist ? `<div class="label">${d.history}</div>${hist}` : ''}</div>`;
-    }
-    if (tab === 3) return `
-      <div class="focus">
-        <div class="big"><span id="fRing"></span><div><div><b id="fTime"></b><small>${S.focus.running ? d.focusRun : d.focusIdle}</small></div></div></div>
-        <div class="acts">
-          ${[25, 50, 5].map(m => `<button class="pill" data-focus="${m}">${m} ${d.min}</button>`).join('')}
-          <button class="pill" data-focus="toggle">${S.focus.running ? d.stop : d.start}</button>
-          <p>${d.focusSub}</p>
-        </div>
-      </div>`;
-    if (tab === 4) return `
-      <div class="list">
-        <form class="note-in" id="noteForm"><span style="color:#8a8a8a">+</span><input id="noteIn" maxlength="80" placeholder="${d.notePh}" autocomplete="off"></form>
-        ${notes.map((n, i) => `<div class="item ${n.done ? 'done' : ''}"><button class="check" data-note="${i}">${n.done ? ICON.check('#000') : ''}</button><div class="tx"><b>${esc(n.t)}</b></div><button class="x" data-del="${i}" aria-label="Delete">✕</button></div>`).join('')}
-      </div>`;
     return '';
   }
+  function greet(d) { const h = new Date().getHours(); return h >= 5 && h < 12 ? d.g[0] : h < 18 && h >= 12 ? d.g[1] : h >= 18 && h < 23 ? d.g[2] : d.g[3]; }
 
-  function bindBody() {
-    const body = $('#pBody');
+  function bindOpen() {
+    const body = L('open');
+    body.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; if (S.tab === 'activity') S.unread = 0; render(); });
+    body.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (b.dataset.go === 'focus' && !S.acts.find(a => a.id === 'odak')) startFocus(25); S.tab = b.dataset.go; S.unread = 0; render(); });
     body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => media(b.dataset.m));
-    const seek = $('#mSeek');
-    if (seek) seek.onclick = e => { const r = seek.getBoundingClientRect(); S.pos = (e.clientX - r.left) / r.width * TRACKS[S.track].len; render(); };
-    body.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { S.tab = +b.dataset.goto; renderTabs(); render(); });
-    body.querySelectorAll('[data-focus]').forEach(b => b.onclick = () => {
-      const v = b.dataset.focus;
-      if (v === 'toggle') { S.focus.running = !S.focus.running; if (S.focus.left <= 0) S.focus.left = S.focus.len; }
-      else { S.focus.len = S.focus.left = +v * 60; S.focus.running = true; }
-      render();
+    const sc = $('#scrub'); if (sc) sc.onclick = e => { const r = sc.getBoundingClientRect(); S.pos = (e.clientX - r.left) / r.width * TRACKS[S.track].len; };
+    body.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.acts = S.acts.filter(a => a.id !== b.dataset.rm); render(); });
+    body.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => { S[b.dataset.clear] = []; render(); });
+    body.querySelectorAll('[data-do]').forEach(b => b.onclick = () => b.dataset.do === 'demo' ? startDownload() : post({ title: D().testT, body: D().testB, icon: 'bell', tint: '#0a84ff' }));
+    body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const v = b.dataset.f; if (v === 'stop') { S.acts = S.acts.filter(a => a.id !== 'odak'); render(); } else startFocus(+v, v === '5'); });
+    body.querySelectorAll('[data-clip]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.clip; try { navigator.clipboard.writeText(S.clips[i].text); } catch (_) {}
+      S.copied = i; render(); setTimeout(() => { if (S.copied === i) { S.copied = null; render(); } }, 1200);
     });
     const nf = $('#noteForm');
-    if (nf) nf.onsubmit = e => { e.preventDefault(); const v = $('#noteIn').value.trim(); if (!v) return; notesTouched = true; notes.unshift({ t: v, done: false }); render(); setTimeout(() => $('#noteIn') && $('#noteIn').focus(), 0); };
-    body.querySelectorAll('[data-note]').forEach(b => b.onclick = () => { notesTouched = true; notes[+b.dataset.note].done ^= 1; render(); });
+    if (nf) nf.onsubmit = e => { e.preventDefault(); const v = $('#noteIn').value.trim(); if (!v) return; notesTouched = true; notes.unshift({ t: v, done: false }); render(); const ni = $('#noteIn'); ni && ni.focus(); };
+    body.querySelectorAll('[data-note]').forEach(b => b.onclick = () => { notesTouched = true; notes[+b.dataset.note].done = !notes[+b.dataset.note].done; render(); });
     body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { notesTouched = true; notes.splice(+b.dataset.del, 1); render(); });
   }
 
+  // ------------------------------------------------------------------ eylemler
+  function post(n) {
+    n.at = Date.now(); n.dur = n.dur || 4000;
+    if (n.record !== false) { S.history.unshift(n); S.history = S.history.slice(0, 20); if (!(S.open && S.tab === 'activity')) S.unread++; }
+    S.queue.push(n); if (!S.banner) showNext(); render();
+  }
+  let bannerT = 0;
+  function showNext() {
+    clearTimeout(bannerT);
+    S.banner = S.queue.shift() || null;
+    if (S.banner) { if (!S.open) drawBanner(); bannerT = setTimeout(() => { S.banner = null; showNext(); render(); }, S.banner.dur); }
+  }
   function media(cmd) {
     if (cmd === 'toggle') S.playing = !S.playing;
     if (cmd === 'next' || cmd === 'prev') {
-      S.track = (S.track + (cmd === 'next' ? 1 : TRACKS.length - 1)) % TRACKS.length; S.pos = 0; S.playing = true;
-      if (!S.hover) { const tr = TRACKS[S.track]; post({ title: tr.t, body: tr.a, icon: 'note', color: tr.c1, tag: D().nowPlaying, dur: 2600, nohist: true }); }
+      if (cmd === 'prev' && S.pos > 3) S.pos = 0;
+      else { S.track = (S.track + (cmd === 'next' ? 1 : TRACKS.length - 1)) % TRACKS.length; S.pos = 0; S.playing = true; trackBanner(); }
     }
     render();
   }
+  function trackBanner() { const tr = TRACKS[S.track]; post({ title: tr.t, body: tr.a, icon: 'note', tint: tr.c1, art: artBg(tr), music: true, record: false, dur: 3000 }); }
 
-  // ------------------------------------------------------------------ bildirim kuyruğu
-  function post(b) {
-    b.at = Date.now(); b.dur = b.dur || 3600;
-    if (!b.nohist) S.history.unshift({ title: b.title, body: b.body, icon: b.icon, color: b.color, at: b.at });
-    S.banners.push(b);
-    if (!S.banner) next();
-    render();
-  }
-  function next() {
-    S.banner = S.banners.shift() || null;
-    if (S.banner) S.bannerUntil = Date.now() + S.banner.dur;
-  }
+  function upsert(a) { S.acts = [a, ...S.acts.filter(x => x.id !== a.id)]; render(); }
+  function end(id, n) { S.acts = S.acts.filter(a => a.id !== id); if (n) post(n); else render(); }
 
-  // ------------------------------------------------------------------ eylemler
   function startClaude() {
-    const d = D(), id = 'claude' + Date.now();
-    S.acts.unshift({ id, kind: 'agent', title: d.claudeT, detail: d.claudeW, color: '#d97856', start: Date.now() });
-    render();
-    setTimeout(() => endAct(id, { title: d.claudeDone, body: d.claudeDoneB, icon: 'spark', color: '#d97856', tag: d.agent }), 9000);
+    const d = D();
+    upsert({ id: 'claude', title: d.claudeT, detail: d.claudeW, icon: 'sparkle', tint: '#d97757', style: 'agent', started: Date.now() });
+    clearTimeout(startClaude.t);
+    startClaude.t = setTimeout(() => end('claude', { title: d.claudeDone, body: d.claudeDoneB, icon: 'check', tint: '#30d158' }), 9000);
   }
   function startBuild() {
-    const d = D(), id = 'build' + Date.now();
-    const a = { id, kind: 'ring', title: d.buildT, detail: d.buildW, color: '#ff9f0a', start: Date.now(), progress: 0 };
-    S.acts.unshift(a); render();
-    const iv = setInterval(() => {
-      a.progress = Math.min(1, a.progress + 0.02 + Math.random() * 0.03);
-      if (a.progress >= 1) { clearInterval(iv); setTimeout(() => endAct(id, { title: d.buildDone, body: d.buildDoneB, icon: 'check', color: '#34c759', tag: d.buildT }), 500); }
+    const d = D(), a = { id: 'derleme', title: d.buildT, detail: d.buildW, icon: 'bolt', tint: '#ff9f0a', style: 'ring', started: Date.now(), progress: 0 };
+    upsert(a); clearInterval(startBuild.iv);
+    startBuild.iv = setInterval(() => {
+      a.progress = Math.min(1, a.progress + .02 + Math.random() * .03);
+      if (a.progress >= 1) { clearInterval(startBuild.iv); setTimeout(() => end('derleme', { title: d.buildDone, body: d.buildDoneB, icon: 'check', tint: '#30d158' }), 400); }
     }, 180);
   }
-  function endAct(id, banner) {
-    S.acts = S.acts.filter(a => a.id !== id);
-    if (banner) post(banner); else render();
+  function startDownload() {
+    const d = D(), a = { id: 'demo', title: d.dlT, detail: 'overhead-demo.zip', icon: 'bolt', tint: '#0a84ff', style: 'ring', started: Date.now(), progress: 0 };
+    upsert(a); clearInterval(startDownload.iv);
+    startDownload.iv = setInterval(() => {
+      a.progress = Math.min(1, a.progress + .04);
+      if (a.progress >= 1) { clearInterval(startDownload.iv); end('demo', { title: d.dlDone, body: d.dlDoneB, icon: 'check', tint: '#30d158' }); }
+    }, 250);
+  }
+  function startFocus(min, isBreak) {
+    const d = D();
+    upsert({ id: 'odak', title: isBreak ? d.brk : d.focus, detail: '', icon: 'timer', tint: '#fff', style: 'timer', started: Date.now(), end: Date.now() + min * 60000, total: min * 60 });
   }
   function plug() {
-    S.charging = !S.charging;
-    if (S.charging) { S.battFlashUntil = Date.now() + 2600; post({ title: D().plug, body: S.battery + '%', icon: 'bolt', color: '#34c759', tag: D().battery, dur: 2200, nohist: true }); }
+    S.plugged = !S.plugged;
+    if (S.plugged) { S.battFlashUntil = Date.now() + 2500; setTimeout(render, 2550); }
     render();
   }
-  function startFocus(min) {
-    S.focus.len = S.focus.left = min * 60; S.focus.running = true; render();
-  }
 
-  // ------------------------------------------------------------------ hover / sürükleme
+  // ------------------------------------------------------------------ fare, dokunma, sürükle-bırak
   let closeT = 0;
-  const openNotch = () => { clearTimeout(closeT); if (!S.hover) { S.hover = true; hideCoach(); render(); } };
-  const closeNotch = () => { clearTimeout(closeT); closeT = setTimeout(() => { S.hover = false; render(); }, 260); };
+  const openNotch = () => { clearTimeout(closeT); if (S.open) return; S.open = true; hideCoach(); if (S.tab === 'activity') S.unread = 0; render(); };
+  const closeNotch = (ms = 150) => { clearTimeout(closeT); closeT = setTimeout(() => { if (document.activeElement && document.activeElement.id === 'noteIn' && notch.matches(':hover')) return; S.open = false; S.dragOver = false; render(); if (S.banner) drawBanner(); }, ms); };
   notch.addEventListener('mouseenter', openNotch);
-  notch.addEventListener('mouseleave', closeNotch);
-  // dokunmatik: çentiğe dokun → aç, dışarı dokun → kapat
-  notch.addEventListener('click', () => { if (!S.hover && matchMedia('(hover: none)').matches) openNotch(); });
-  document.addEventListener('touchstart', e => { if (S.hover && !notch.contains(e.target)) { S.hover = false; render(); } }, { passive: true });
-  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { S.tab = +b.dataset.tab; renderTabs(); render(); } });
+  notch.addEventListener('mouseleave', () => closeNotch());
+  notch.addEventListener('click', () => { if (!S.open) openNotch(); });
+  document.addEventListener('touchstart', e => { if (S.open && !notch.contains(e.target)) closeNotch(0); }, { passive: true });
 
-  let coachHidden = false;
-  function hideCoach() { if (coachHidden) return; coachHidden = true; const c = $('#coach'); c.style.opacity = 0; setTimeout(() => c.remove(), 400); }
-
-  $$('.file').forEach(f => {
-    f.addEventListener('dragstart', e => {
-      e.dataTransfer.setData('text/plain', f.dataset.name); e.dataTransfer.effectAllowed = 'copy';
-      S.dragging = true; S.tab = 1; hideCoach(); renderTabs(); render();
-    });
-    f.addEventListener('dragend', () => { S.dragging = false; render(); });
-  });
-  notch.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  // ziyaretçinin kendi bilgisayarından dosya: tarayıcı sadece adını görür, dosya hiçbir yere yüklenmez
+  const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  addEventListener('drop', e => { if (hasFiles(e)) e.preventDefault(); });
+  notch.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); clearTimeout(closeT); S.open = true; S.tab = 'shelf'; S.dragOver = true; hideCoach(); render(); });
+  notch.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; clearTimeout(closeT); });
+  notch.addEventListener('dragleave', e => { if (!notch.contains(e.relatedTarget)) closeNotch(300); });
   notch.addEventListener('drop', e => {
     e.preventDefault();
-    const name = e.dataTransfer.getData('text/plain');
-    const f = $$('.file').find(x => x.dataset.name === name);
-    if (f && !S.shelf.some(s => s.name === name)) S.shelf.push({ name, color: f.dataset.color });
-    S.dragging = false; S.hover = true; S.tab = 1; renderTabs(); render();
-    closeNotch();
+    [...(e.dataTransfer.files || [])].forEach(f => { if (!S.shelf.some(s => s.name === f.name)) S.shelf.push({ name: f.name }); });
+    S.dragOver = false; S.tab = 'shelf'; render();
   });
-  // dosyaya tıklamak da rafa ekler (dokunmatik cihazlar için)
-  $$('.file').forEach(f => f.addEventListener('click', () => {
-    if (S.shelf.some(s => s.name === f.dataset.name)) return;
-    S.shelf.push({ name: f.dataset.name, color: f.dataset.color });
-    post({ title: D().shelfAdded, body: f.dataset.name, icon: 'tray', color: '#ffffff', tag: D().tabs[1], dur: 2200, nohist: true });
-  }));
+
+  // Pano: bu sayfada kopyaladığın metin, uygulamadaki gibi listeye düşer
+  document.addEventListener('copy', () => {
+    const t = String(getSelection() || '').trim();
+    if (!t || (S.clips[0] && S.clips[0].text === t)) return;
+    S.clips.unshift({ text: t, at: Date.now() }); S.clips = S.clips.slice(0, 30); render();
+  });
+
+  let coachHidden = false;
+  function hideCoach() { if (coachHidden) return; coachHidden = true; const c = $('#coach'); if (c) { c.style.opacity = 0; setTimeout(() => c.remove(), 400); } }
 
   // ------------------------------------------------------------------ oyun alanı
-  $$('.chip').forEach(c => c.addEventListener('click', () => {
-    hideCoach();
-    ({ claude: startClaude, build: startBuild, track: () => media('next'), plug, focus: () => startFocus(25) })[c.dataset.act]();
-    showNotch();
-  }));
-  // çentik ekranda görünmüyorsa Mac'i görünür yap
   function showNotch() {
     const r = notch.getBoundingClientRect();
     if (r.top < 70 || r.bottom > innerHeight) scrollTo({ top: scrollY + $('.mbp').getBoundingClientRect().top - 90, behavior: 'smooth' });
   }
+  $$('.chip').forEach(c => c.addEventListener('click', () => {
+    hideCoach(); showNotch();
+    ({ claude: startClaude, build: startBuild, track: () => media('next'), plug, focus: () => startFocus(25) })[c.dataset.act]();
+  }));
   const compose = $('#composeIn');
   function updateUrlPreview() {
     const v = compose.value.trim() || (lang === 'tr' ? 'Merhaba' : 'Hello');
@@ -539,7 +613,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
     e.preventDefault();
     const v = compose.value.trim() || (lang === 'tr' ? 'Merhaba' : 'Hello');
     hideCoach(); showNotch();
-    post({ title: v, body: D().you, icon: 'bell', color: '#0a84ff', tag: D().notifT });
+    post({ title: v, body: D().you, icon: 'bell', tint: '#0a84ff' });
     compose.value = ''; updateUrlPreview();
   });
 
@@ -553,51 +627,37 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   $('#runCode').addEventListener('click', () => {
     showNotch();
     setTimeout(() => {
-      if (codeTab === 'shell') { post({ title: lang === 'tr' ? 'Yayında' : 'Deploy', body: lang === 'tr' ? 'Site güncellendi' : 'Production is live', icon: 'check', color: '#34c759', tag: D().notifT }); startBuild(); }
+      if (codeTab === 'shell') { post({ title: lang === 'tr' ? 'Yayında' : 'Deploy', body: lang === 'tr' ? 'Site güncellendi' : 'Production is live', icon: 'check', tint: '#30d158' }); startBuild(); }
       else if (codeTab === 'claude') startClaude();
-      else { startBuild(); }
+      else startDownload();
     }, 500);
   });
 
   // ------------------------------------------------------------------ dil düğmeleri
   $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
   $$('[data-lang-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); applyLang(a.dataset.langLink, true); scrollTo({ top: 0, behavior: 'smooth' }); }));
+  function renderClock() {}
 
-  // ------------------------------------------------------------------ saat ve döngü
-  function renderClock() {
-    const n = new Date(), d = D();
-    const hm = n.toLocaleTimeString(lang === 'tr' ? 'tr-TR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
-    $('#pDate').textContent = lang === 'tr' ? `${n.getDate()} ${d.months[n.getMonth()]} ${d.days[n.getDay()]}` : `${d.days[n.getDay()]}, ${d.months[n.getMonth()]} ${n.getDate()}`;
-  }
-
+  // ------------------------------------------------------------------ döngü
   let last = performance.now(), slow = 0;
   function loop(now) {
-    const dt = Math.min(0.25, (now - last) / 1000); last = now;
-    if (S.playing) { S.pos += dt; if (S.pos >= TRACKS[S.track].len) { S.track = (S.track + 1) % TRACKS.length; S.pos = 0; } }
-    if (S.focus.running) {
-      S.focus.left -= dt;
-      if (S.focus.left <= 0) { S.focus.left = 0; S.focus.running = false; post({ title: D().focusEnd, body: D().focusEndB, icon: 'timer', color: '#ffffff', tag: D().focus }); }
-    }
-    if (S.banner && Date.now() > S.bannerUntil && !S.hover) { next(); }
+    const dt = Math.min(.25, (now - last) / 1000); last = now;
+    if (S.playing) { S.pos += dt; if (S.pos >= TRACKS[S.track].len) { S.track = (S.track + 1) % TRACKS.length; S.pos = 0; if (!S.open) trackBanner(); } }
+    const f = S.acts.find(a => a.id === 'odak');
+    if (f && Date.now() >= f.end) { S.focusDone += f.title === D().focus ? 1 : 0; end('odak', { title: D().focusEnd, body: D().focusEndB, icon: 'check', tint: '#30d158' }); }
     slow += dt;
-    if (slow > 1) { slow = 0; renderClock(); if (S.charging && S.battery < 100) S.battery++; }
+    if (slow > 1) { slow = 0; if (S.plugged && S.battery < 100) S.battery++; }
     render();
     requestAnimationFrame(loop);
   }
 
   // ------------------------------------------------------------------ otomatik tanıtım
-  // Ziyaretçi hiçbir şeye dokunmazsa, çentik birkaç şeyi kendi kendine gösterir.
   let touched = false;
   ['pointerdown', 'keydown', 'dragstart'].forEach(ev => addEventListener(ev, () => { touched = true; }, { once: true }));
   notch.addEventListener('mouseenter', () => { touched = true; });
-  const intro = [
-    [2500, () => media('next')],
-    [6500, () => startClaude()],
-    [19000, () => startBuild()]
-  ];
-  intro.forEach(([t, fn]) => setTimeout(() => { if (!touched) fn(); }, t));
+  [[2500, () => media('next')], [6500, () => startClaude()], [19000, () => startBuild()]]
+    .forEach(([t, fn]) => setTimeout(() => { if (!touched) fn(); }, t));
 
-  // menü gölgesi
   addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 8), { passive: true });
 
   initialLang();
