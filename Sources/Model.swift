@@ -9,7 +9,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .home: return "house.fill"
-        case .shelf: return "tray.fill"
+        case .shelf: return "folder.fill"
         case .activity: return "bell.fill"
         case .focus: return "timer"
         case .clipboard: return "doc.on.clipboard.fill"
@@ -19,7 +19,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .home: return "Ana"
-        case .shelf: return "Raf"
+        case .shelf: return "Dosyalar"
         case .activity: return "Etkinlik"
         case .focus: return "Odak"
         case .clipboard: return "Pano"
@@ -76,6 +76,9 @@ final class NotchModel: ObservableObject {
     @Published var state: NotchState = .closed
     @Published var tab: Tab = .home
     @Published var notch = CGSize(width: 200, height: 32)
+    /// Çentiksiz ekranda (harici ekran) tepeden biraz aşağıda yüzen kapsül
+    @Published var island = false
+    var islandTop: CGFloat = 6
     @Published var banner: NotchNotification?
     @Published var batteryFlash = false
     @Published var battery = BatteryInfo()
@@ -112,8 +115,9 @@ final class NotchModel: ObservableObject {
             return n
         }
     }
-    var topRadius: CGFloat { state == .open ? 14 : 6 }
+    var topRadius: CGFloat { island ? 0 : (state == .open ? 14 : 6) }
     var bottomRadius: CGFloat {
+        if island && state == .closed && banner == nil { return bodySize.height / 2 }
         if state == .open { return 28 }
         return banner != nil ? 24 : 12
     }
@@ -173,7 +177,7 @@ final class NotchModel: ObservableObject {
         }
     }
 
-    // MARK: Raf
+    // MARK: Dosyalar
     func addToShelf(_ url: URL) {
         guard !shelf.contains(url) else { return }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { shelf.append(url) }

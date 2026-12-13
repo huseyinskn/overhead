@@ -23,7 +23,7 @@
       'f3.t': 'Claude Code tracking', 'f3.d': 'See that the agent is working, how long it has been at it, and get a nudge the second it finishes or needs you.',
       'f4.t': 'Focus timer', 'f4.d': 'Pomodoro that lives in the notch. Start a session in one click, see the minutes left without opening anything.',
       'f5.t': 'Clipboard history', 'f5.u': 'memory only', 'f5.d': 'The last 30 things you copied. Passwords from password managers are skipped and nothing is written to disk.',
-      'f6.t': 'Shelf and notes', 'f6.u': 'drag & drop', 'f6.d': 'Drop files on the notch to keep them close, and jot quick notes you can tick off later.',
+      'f6.t': 'Files and notes', 'f6.u': 'drag & drop', 'f6.d': 'Drop files on the notch to keep them close, and jot quick notes you can tick off later.',
       'api.kicker': 'For developers', 'api.title': 'One URL. Anything can talk to the notch.',
       'api.lead': 'Overhead listens on the <code>overhead://</code> scheme. No SDK, no server, no account. If it can open a URL, it can show up in the notch.',
       'api.p1t': 'Notifications', 'api.p1d': 'A title, a line of text, an icon and a color. Shows as a banner that drops out of the notch.',
@@ -33,9 +33,9 @@
       'faq.kicker': 'FAQ', 'faq.title': 'Questions people ask.',
       q1: 'Is it really free?', a1: 'Yes. Overhead is MIT licensed and the full source is on GitHub. No account, no subscription, no tracking.',
       q2: 'macOS says the app “cannot be opened”. Is it safe?', a2: 'The app is not signed with a paid Apple developer certificate yet, so macOS warns you the first time. Right-click Overhead in Applications and choose Open, or go to System Settings → Privacy &amp; Security → Open Anyway. You can also build it yourself from the source.',
-      q3: 'Does it work on Macs without a notch?', a3: 'Yes. On Macs without a notch, and on external displays, Overhead draws a small black bar at the top center of the screen and works the same way.',
+      q3: 'Does it work on Macs without a notch?', a3: 'Yes. On Macs without a notch and on external displays, Overhead shows a floating island at the top of the screen, like the Dynamic Island on iPhone. It follows your cursor to whichever display you are using.',
       q4: 'Why does it ask for Automation permission?', a4: 'To read what is playing in Spotify, Music and your browser, Overhead asks those apps through Apple Events. It only reads the song and sends play/pause commands. For YouTube, turn on “Allow JavaScript from Apple Events” in your browser’s Develop menu.',
-      q5: 'What does it store about me?', a5: 'Your shelf and notes are saved on your Mac. Clipboard history stays in memory and is gone when you quit. Nothing leaves your computer.',
+      q5: 'What does it store about me?', a5: 'Your files list and notes are saved on your Mac. Clipboard history stays in memory and is gone when you quit. Nothing leaves your computer.',
       q6: 'Who made this?', a6: 'A student project, vibe coded together with Claude. Bug reports and pull requests are very welcome on GitHub.',
       'final.title': 'Give your notch a job.', 'final.sub': 'Download Overhead, move your cursor to the top of the screen, and that is it.',
       'final.star': 'Star on GitHub',
@@ -44,7 +44,7 @@
       'foot.copy': '© 2026 Overhead · Open source under MIT', 'foot.apple': 'Not affiliated with Apple. MacBook is a trademark of Apple Inc.',
       // demo içi
       d: {
-        tabs: { home: 'Home', shelf: 'Shelf', activity: 'Activity', focus: 'Focus', clipboard: 'Clipboard', notes: 'Notes' },
+        tabs: { home: 'Home', shelf: 'Files', activity: 'Activity', focus: 'Focus', clipboard: 'Clipboard', notes: 'Notes' },
         now: 'now', nowPlaying: 'Now playing', live: 'live', live2: 'LIVE', notifs: 'NOTIFICATIONS', clear: 'Clear',
         g: ['Good morning', 'Good afternoon', 'Good evening', 'Good night'],
         focus: 'Focus', brk: 'Break', ready: 'Ready', stop: 'Stop',
@@ -81,7 +81,7 @@
       'f3.t': 'Claude Code takibi', 'f3.d': 'Ajanın çalıştığını, ne kadar süredir uğraştığını gör; işi bittiği ya da sana ihtiyaç duyduğu an haberin olsun.',
       'f4.t': 'Odak sayacı', 'f4.d': 'Çentikte yaşayan bir pomodoro. Tek tıkla başlat, kalan dakikayı hiçbir şey açmadan gör.',
       'f5.t': 'Pano geçmişi', 'f5.u': 'sadece bellekte', 'f5.d': 'Son kopyaladığın 30 şey. Şifre yöneticilerinden gelen şifreler atlanır, diske hiçbir şey yazılmaz.',
-      'f6.t': 'Raf ve notlar', 'f6.u': 'sürükle bırak', 'f6.d': 'Dosyaları çentiğe bırakıp elinin altında tut, sonra işaretleyeceğin kısa notlar al.',
+      'f6.t': 'Dosyalar ve notlar', 'f6.u': 'sürükle bırak', 'f6.d': 'Dosyaları çentiğe bırakıp elinin altında tut, sonra işaretleyeceğin kısa notlar al.',
       'api.kicker': 'Geliştiriciler için', 'api.title': 'Tek bir adres. Her şey çentikle konuşabilir.',
       'api.lead': 'Overhead <code>overhead://</code> adreslerini dinler. SDK yok, sunucu yok, hesap yok. Adres açabilen her şey çentikte görünebilir.',
       'api.p1t': 'Bildirimler', 'api.p1d': 'Başlık, bir satır metin, ikon ve renk. Çentikten aşağı kayan bir afiş olarak görünür.',
@@ -91,9 +91,9 @@
       'faq.kicker': 'SSS', 'faq.title': 'Sık sorulanlar.',
       q1: 'Gerçekten ücretsiz mi?', a1: 'Evet. Overhead MIT lisanslı ve kaynak kodunun tamamı GitHub’da. Hesap yok, abonelik yok, takip yok.',
       q2: 'macOS uygulama “açılamıyor” diyor. Güvenli mi?', a2: 'Uygulama henüz ücretli Apple geliştirici sertifikasıyla imzalı değil, bu yüzden macOS ilk açılışta uyarıyor. Uygulamalar klasöründe Overhead’e sağ tıklayıp Aç’ı seç ya da Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç. İstersen kaynaktan kendin de derleyebilirsin.',
-      q3: 'Çentiği olmayan Mac’lerde çalışır mı?', a3: 'Evet. Çentiksiz Mac’lerde ve harici ekranlarda Overhead ekranın üst ortasına küçük siyah bir şerit çizer, aynı şekilde çalışır.',
+      q3: 'Çentiği olmayan Mac’lerde çalışır mı?', a3: 'Evet. Çentiksiz Mac’lerde ve harici ekranlarda Overhead ekranın tepesinde, iPhone’daki Dynamic Island gibi yüzen bir ada gösterir. Fare hangi ekrandaysa ada oraya geçer.',
       q4: 'Neden Otomasyon izni istiyor?', a4: 'Spotify, Music ve tarayıcında ne çaldığını okumak için Overhead bu uygulamalara Apple Events ile sorar. Sadece şarkıyı okur ve oynat/duraklat komutu gönderir. YouTube için tarayıcının Geliştir menüsünden “Apple Events’ten JavaScript’e izin ver”i aç.',
-      q5: 'Benimle ilgili ne saklıyor?', a5: 'Raf ve notlar Mac’inde saklanır. Pano geçmişi bellekte durur, uygulamadan çıkınca silinir. Bilgisayarından dışarı hiçbir şey çıkmaz.',
+      q5: 'Benimle ilgili ne saklıyor?', a5: 'Dosya listen ve notların Mac’inde saklanır. Pano geçmişi bellekte durur, uygulamadan çıkınca silinir. Bilgisayarından dışarı hiçbir şey çıkmaz.',
       q6: 'Kim yaptı?', a6: 'Claude ile birlikte vibe coding ile yazılmış bir öğrenci projesi. Hata bildirimleri ve pull request’ler GitHub’da memnuniyetle karşılanır.',
       'final.title': 'Çentiğine bir iş ver.', 'final.sub': 'Overhead’i indir, fareyi ekranın tepesine götür, o kadar.',
       'final.star': 'GitHub’da yıldızla',
@@ -101,7 +101,7 @@
       'foot.product': 'Ürün', 'foot.releases': 'Sürümler', 'foot.project': 'Proje', 'foot.issues': 'Hata bildir', 'foot.license': 'MIT lisansı', 'foot.lang': 'Dil',
       'foot.copy': '© 2026 Overhead · MIT lisanslı açık kaynak', 'foot.apple': 'Apple ile bağlantısı yoktur. MacBook, Apple Inc.’in ticari markasıdır.',
       d: {
-        tabs: { home: 'Ana', shelf: 'Raf', activity: 'Etkinlik', focus: 'Odak', clipboard: 'Pano', notes: 'Notlar' },
+        tabs: { home: 'Ana', shelf: 'Dosyalar', activity: 'Etkinlik', focus: 'Odak', clipboard: 'Pano', notes: 'Notlar' },
         now: 'şimdi', nowPlaying: 'Şimdi çalıyor', live: 'canlı', live2: 'CANLI', notifs: 'BİLDİRİMLER', clear: 'Temizle',
         g: ['Günaydın', 'İyi günler', 'İyi akşamlar', 'İyi geceler'],
         focus: 'Odak', brk: 'Mola', ready: 'Hazır', stop: 'Durdur',
@@ -215,6 +215,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   const sv = (w, body, extra = '') => `<svg class="n-svg" width="${w}" height="${w}" viewBox="0 0 24 24" ${extra}>${body}</svg>`;
   const I = {
     house: (w, c = 'currentColor') => sv(w, `<path d="M3 11.2 12 3.5l9 7.7V20a1 1 0 0 1-1 1h-5.2v-6.2H9.2V21H4a1 1 0 0 1-1-1z" fill="${c}"/>`),
+    folder: (w, c = 'currentColor') => sv(w, `<path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h5.2l2 2.2H20A1.5 1.5 0 0 1 21.5 8.2V18.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5z" fill="${c}"/>`),
     tray: (w, c = 'currentColor') => sv(w, `<path d="M5.5 4h13l3 9v6a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19v-6zm-.9 9h4.6l1.3 2.6h3l1.3-2.6h4.6L17.1 6H6.9z" fill="${c}" fill-rule="evenodd"/>`),
     trayDown: (w, c = 'currentColor') => sv(w, `<path d="M11 2h2v7.2l2.6-2.6 1.4 1.4-5 5-5-5 1.4-1.4L11 9.2zM2.5 14h6l1.3 2.4h4.4l1.3-2.4h6V19A1.5 1.5 0 0 1 20 20.5H4A1.5 1.5 0 0 1 2.5 19z" fill="${c}"/>`),
     bell: (w, c = 'currentColor') => sv(w, `<path d="M12 2.5a6 6 0 0 0-6 6V13l-2 3.2V17h16v-.8L18 13V8.5a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="${c}"/>`),
@@ -275,7 +276,7 @@ notch(<span class="s">"bildir"</span>, { baslik: <span class="s">"Yükleme bitti
   let notes = [], notesTouched = false;
   const notch = $('#notch'), nb = $('#nb'), screen = $('#screen');
   const artBg = tr => `linear-gradient(135deg, ${tr.c1}, ${tr.c2})`;
-  const TABS = [['home', I.house], ['shelf', I.tray], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
+  const TABS = [['home', I.house], ['shelf', I.folder], ['activity', I.bell], ['focus', I.timer], ['clipboard', I.clip], ['notes', I.checklist]];
 
   // panel ekranla birlikte ölçeklenir: ekran genişliği = 1512 pt
   new ResizeObserver(() => notch.style.setProperty('--k', screen.clientWidth / 1512)).observe(screen);

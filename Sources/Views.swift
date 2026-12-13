@@ -7,11 +7,15 @@ import ServiceManagement
 struct NotchShape: Shape {
     var topRadius: CGFloat
     var bottomRadius: CGFloat
+    var allCorners = false
     var animatableData: AnimatablePair<CGFloat, CGFloat> {
         get { AnimatablePair(topRadius, bottomRadius) }
         set { topRadius = newValue.first; bottomRadius = newValue.second }
     }
     func path(in r: CGRect) -> Path {
+        if allCorners {
+            return Path(roundedRect: r, cornerRadius: min(bottomRadius, r.height / 2), style: .continuous)
+        }
         let t = topRadius, b = bottomRadius, w = r.width, h = r.height
         var p = Path()
         p.move(to: CGPoint(x: 0, y: 0))
@@ -58,8 +62,10 @@ struct NotchRootView: View {
                 .padding(.horizontal, t)
                 .frame(width: size.width + 2 * t, height: size.height, alignment: .top)
                 .background(Color.black)
-                .clipShape(NotchShape(topRadius: t, bottomRadius: m.bottomRadius))
-                .shadow(color: .black.opacity(m.state == .open || m.banner != nil ? 0.55 : 0), radius: 14, y: 4)
+                .clipShape(NotchShape(topRadius: t, bottomRadius: m.bottomRadius, allCorners: m.island))
+                .shadow(color: .black.opacity(m.island || m.state == .open || m.banner != nil ? 0.55 : 0),
+                        radius: m.island && m.state == .closed && m.banner == nil ? 8 : 14, y: 4)
+                .padding(.top, m.island ? m.islandTop : 0)
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -243,7 +249,7 @@ struct OpenView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                Color.clear.frame(width: m.notch.width)
+                Color.clear.frame(width: m.island ? 16 : m.notch.width)
 
                 HStack(spacing: 10) {
                     if m.battery.present {
@@ -572,7 +578,7 @@ struct ProgressScrubber: View {
     }
 }
 
-// MARK: Raf
+// MARK: Dosyalar
 struct ShelfView: View {
     @ObservedObject var m: NotchModel
     @State private var targeted = false
@@ -641,7 +647,7 @@ struct ShelfItem: View {
             Button("Aç") { NSWorkspace.shared.open(url) }
             Button("Finder'da göster") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
             Divider()
-            Button("Raftan kaldır") { m.removeFromShelf(url) }
+            Button("Listeden kaldır") { m.removeFromShelf(url) }
         }
     }
 }

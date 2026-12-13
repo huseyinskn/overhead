@@ -129,7 +129,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
             self?.model.post(NotchNotification(
-                title: "Overhead hazır", body: "Fareyi çentiğin üstüne getir",
+                title: "Overhead hazır", body: self?.model.island == true ? "Fareyi ekranın üstündeki adaya getir" : "Fareyi çentiğin üstüne getir",
                 icon: "sparkles", tint: .white, record: false))
         }
     }
@@ -142,15 +142,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.handle(action: q.removeValue(forKey: "action") ?? "bildir", q)
     }
 
-    func layoutPanel() {
-        let s = NSScreen.screens.first(where: { $0.safeAreaInsets.top > 0 }) ?? NSScreen.main ?? NSScreen.screens[0]
+    /// Farenin bulunduğu ekran (bulunamazsa ana ekran)
+    func screenUnderMouse() -> NSScreen {
+        let p = NSEvent.mouseLocation
+        return NSScreen.screens.first(where: { NSMouseInRect(p, $0.frame, false) }) ?? NSScreen.main ?? NSScreen.screens[0]
+    }
+
+    func layoutPanel(on target: NSScreen? = nil) {
+        let s = target ?? screenUnderMouse()
         screen = s
-        var nw: CGFloat = 200, nh: CGFloat = 32
-        if s.safeAreaInsets.top > 0, let l = s.auxiliaryTopLeftArea, let r = s.auxiliaryTopRightArea {
-            nw = s.frame.width - l.width - r.width
-            nh = s.safeAreaInsets.top
+        // Çentikli ekranda gerçek çentiğin ölçüsü; çentiksiz ekranda Dynamic Island benzeri yüzen kapsül
+        // Test için: OVERHEAD_ISLAND=1 ile çentikli ekranda da ada gösterilir
+        let forceIsland = ProcessInfo.processInfo.environment["OVERHEAD_ISLAND"] == "1"
+        if !forceIsland, s.safeAreaInsets.top > 0, let l = s.auxiliaryTopLeftArea, let r = s.auxiliaryTopRightArea {
+            model.island = false
+            model.notch = CGSize(width: s.frame.width - l.width - r.width, height: s.safeAreaInsets.top)
+        } else {
+            model.island = true
+            model.notch = CGSize(width: 150, height: 30)
+            // Testte gerçek çentiğin arkasında kalmasın diye altına iner
+            model.islandTop = forceIsland ? s.safeAreaInsets.top + 6 : 6
         }
-        model.notch = CGSize(width: nw, height: nh)
         let W: CGFloat = 800, H: CGFloat = 340
         panel.setFrame(NSRect(x: s.frame.midX - W / 2, y: s.frame.maxY - H, width: W, height: H), display: true)
     }
@@ -158,11 +170,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func visibleRect() -> CGRect {
         guard let s = screen else { return .zero }
         let size = model.bodySize
-        return CGRect(x: s.frame.midX - size.width / 2, y: s.frame.maxY - size.height,
+        let top = model.island ? model.islandTop : 0
+        return CGRect(x: s.frame.midX - size.width / 2, y: s.frame.maxY - top - size.height,
                       width: size.width, height: size.height)
     }
 
     func tick() {
+        // Fare başka ekrana geçtiyse (panel kapalıyken) ada/çentik o ekrana taşınır
+        if model.state == .closed {
+            let under = screenUnderMouse()
+            if under != screen { layoutPanel(on: under) }
+        }
         guard let s = screen else { return }
         let p = NSEvent.mouseLocation
         let visible = visibleRect()
@@ -172,8 +190,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .closed:
             leaveSince = nil
             let n = model.notch
-            let notchRect = CGRect(x: s.frame.midX - n.width / 2 - 10, y: s.frame.maxY - n.height - 4,
-                                   width: n.width + 20, height: n.height + 8)
+            let top = model.island ? model.islandTop : 0
+            // Adada kapsülün üstündeki boşluk da (ekranın en tepesi) tetikler
+            let notchRect = CGRect(x: s.frame.midX - n.width / 2 - 10, y: s.frame.maxY - top - n.height - 4,
+                                   width: n.width + 20, height: n.height + top + 8)
             let hover = notchRect.union(visible).insetBy(dx: 0, dy: -2)
             if hover.contains(p) {
                 if let since = hoverSince {

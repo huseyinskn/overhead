@@ -11,7 +11,7 @@
 
 ---
 
-Overhead ekranın tepesinde, kameranın olduğu siyah alanda yaşar. Fareyi oraya götürünce açılır; çalan şarkı, saat, pil, odak sayacı, pano geçmişi, notlar ve dosya rafı oradadır. Kapalıyken de boş durmaz: şarkı değişince, şarj takılınca, bir derleme bitince ya da Claude işini tamamlayınca çentik kısa bir animasyonla haber verir.
+Overhead ekranın tepesinde, kameranın olduğu siyah alanda yaşar. Fareyi oraya götürünce açılır; çalan şarkı, saat, pil, odak sayacı, pano geçmişi, notlar ve sürükleyip bıraktığın dosyalar oradadır. Kapalıyken de boş durmaz: şarkı değişince, şarj takılınca, bir derleme bitince ya da Claude işini tamamlayınca çentik kısa bir animasyonla haber verir.
 
 En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırlık bir komutla çentiğe ilerleme çubuğu, geri sayım ya da durum gönderebiliyor. iPhone'daki Live Activities'in Mac'e gelmiş hali gibi düşünebilirsin.
 
@@ -27,7 +27,8 @@ En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırl
 | **Odak** | 25 / 50 dakikalık odak, 5 dakikalık mola. Sayaç kapalı çentikte de akar. |
 | **Pano** | Son 30 kopyaladığın metin. Parola yöneticilerinden gelenleri almaz, diske yazmaz. |
 | **Notlar** | Basit bir yapılacaklar listesi. |
-| **Raf** | Dosyayı çentiğe sürükle, sonra istediğin yere geri sürükle. |
+| **Dosyalar** | Dosyayı çentiğe sürükle, sonra istediğin yere geri sürükle. |
+| **Harici ekranda ada** | Çentiği olmayan ekranlarda (harici monitör, kapağı kapalı MacBook) tepede yüzen bir kapsül olarak çalışır. Fare hangi ekrandaysa ada oraya geçer. |
 | **Bildirimler** | Şarkı değişimi, şarj, düşük pil, biten odak turu. |
 
 ## Kurulum
@@ -44,7 +45,7 @@ En sevdiğim kısmı **Canlı Etkinlik API'si**. Herhangi bir betik, tek satırl
    - Safari: Ayarlar → Gelişmiş → *Geliştir menüsünü göster*, sonra Geliştir menüsünden.
    - Chrome / Brave: Görünüm → Geliştirici.
 
-macOS 14 ve üzeri gerekir. Çentiksiz Mac'lerde menü çubuğunun ortasında küçük bir hap olarak çalışır.
+macOS 14 ve üzeri gerekir. Çentiksiz Mac'lerde ve harici ekranlarda ekranın tepesinde yüzen bir ada olarak çalışır.
 
 ## Canlı Etkinlik API'si
 
@@ -118,7 +119,7 @@ Kod kısa ve düz SwiftUI:
 ```
 Sources/
   main.swift       pencere, fare takibi, URL ve komut satırı
-  Model.swift      durum, bildirim kuyruğu, raf
+  Model.swift      durum, bildirim kuyruğu, dosyalar
   Services.swift   müzik (AppleScript) ve pil
   Features.swift   canlı etkinlikler, odak, pano, notlar
   Views.swift      arayüz
